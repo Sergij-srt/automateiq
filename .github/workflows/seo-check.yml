@@ -1,0 +1,59 @@
+name: AutomateIQ SEO checks
+
+on:
+  schedule:
+    - cron: '23 8 * * 1'
+  workflow_dispatch:
+    inputs:
+      submit_changed_homepage:
+        description: Notify IndexNow only after confirming a real homepage change is live
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  seo:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check sitemap and canonical homepage
+        env:
+          SUBMIT_CHANGED: ${{ github.event_name == 'workflow_dispatch' && inputs.submit_changed_homepage }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+        shell: bash
+        run: |
+          set -e -o pipefail
+          {
+            printf '## AutomateIQ SEO checks\n\n'
+            python3 scripts/seo_check.py --self-test
+            if [[ "$SUBMIT_CHANGED" == "true" ]]; then
+              python3 scripts/seo_check.py --submit-changed 'https://sergij-srt.github.io/automateiq/'
+            else
+              python3 scripts/seo_check.py
+            fi
+          } 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+
+  backlinks:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify approved public backlinks
+        shell: bash
+        run: |
+          set -e -o pipefail
+          python3 -m unittest discover -s .github/seo -p test_verify_backlinks.py
+          python3 .github/seo/verify_backlinks.py .github/seo/backlinks.csv > /tmp/automateiq-backlinks.json
+          {
+            printf '## AutomateIQ backlink checks\n\n'
+            python3 -c 'import json; d=json.load(open("/tmp/automateiq-backlinks.json")); from collections import Counter; print("Registry status:", d["status"]); print("Registered entries:", d["count"]); print("Check results:", dict(Counter(x["status"] for x in d["results"])))'
+          } >> "$GITHUB_STEP_SUMMARY"
