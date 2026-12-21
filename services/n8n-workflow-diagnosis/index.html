@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>n8n Workflow Diagnosis from $125 | AutomateIQ</title>
+<meta name="description" content="Find why one n8n workflow is failing. Get a written diagnosis, prioritized next steps, and a retest checklist. From $125 on Upwork.">
+<link rel="canonical" href="https://sergij-srt.github.io/automateiq/services/n8n-workflow-diagnosis/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f7f4ed;--ink:#152019;--soft:#4c594e;--lime:#def467;--rule:#a9aea1;--dark:#17231c;--panel-rule:#435048;--panel-text:#e9eae0;--panel-muted:#bdc9b9;--display:"Space Grotesk",system-ui,sans-serif;--body:Manrope,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.65 var(--body)}a{color:inherit;text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}.wrap{width:min(1200px,calc(100% - 64px));margin-inline:auto}.top{border-bottom:1px solid var(--rule)}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:75px}.brand{font:700 24px/1 var(--display);letter-spacing:-.06em;text-decoration:none}.brand span{background:var(--lime);padding:2px 4px;margin-left:2px}.back{font:700 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}.back:hover,.brand:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:clamp(34px,6.5vw,100px);padding-block:clamp(49px,8vw,106px);align-items:center}.eyebrow,.tag,.num,.scope .index{font:700 11px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase}.eyebrow{margin:0 0 22px;display:flex;align-items:center;gap:10px}.eyebrow::before{content:"";width:10px;height:10px;background:var(--lime);border:1px solid var(--ink)}
+h1{font:700 clamp(47px,6.3vw,93px)/.93 var(--display);letter-spacing:-.083em;margin:0 0 24px;max-width:8ch}h1 span{display:block;font:italic 400 .88em/.97 Georgia,serif;letter-spacing:-.085em}.intro{max-width:37ch;color:var(--soft);font-size:17px;margin:0 0 27px}.cta{display:inline-flex;justify-content:center;align-items:center;min-height:53px;padding:12px 19px;border:1px solid var(--ink);background:var(--lime);box-shadow:4px 4px 0 var(--ink);font:700 16px/1.35 var(--display);text-align:center;text-decoration:none;transition:background .18s,box-shadow .18s,transform .18s}.cta:hover{background:#e9fa97;box-shadow:2px 2px 0 var(--ink);transform:translate(2px,2px)}.micro{max-width:42ch;margin:16px 0 0;font-size:12px;color:var(--soft)}
+.flow{margin:0;background:var(--dark);color:var(--panel-text);border:1px solid var(--ink);box-shadow:8px 8px 0 #dcded1}.flowhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:19px 21px;border-bottom:1px solid var(--panel-rule)}.flowhead strong{font:600 19px/1.3 var(--display);letter-spacing:-.03em}.tag{color:var(--lime);font-size:9px}.steps{list-style:none;margin:0;padding:0 21px}.steps li{display:grid;grid-template-columns:35px minmax(0,1fr);gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--panel-rule)}.steps li:last-child{border-bottom:0}.num{color:var(--lime)}.steps strong,.steps small,.scope strong,.scope small{display:block}.steps strong{font:600 17px/1.35 var(--display)}.steps small{font-size:12px;color:var(--panel-muted)}.steps li:last-child strong{color:var(--lime)}.flow::after{display:block;content:"";height:7px;background:repeating-linear-gradient(135deg,var(--dark) 0 5px,var(--panel-rule) 5px 6px)}
+.scope{border-top:1px solid var(--rule);padding-block:35px 55px}.scope h2{font:700 clamp(32px,4vw,50px)/1 var(--display);letter-spacing:-.065em;margin:0 0 22px}.scope ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none;border-block:1px solid var(--rule)}.scope li{padding:17px 18px 18px 0}.scope li+li{padding-left:18px;border-left:1px solid var(--rule)}.scope strong{font:700 19px/1.35 var(--display)}.scope small{font-size:13px;color:var(--soft)}.scope p{font-size:14px;color:var(--soft);margin:16px 0 0}.foot{border-top:1px solid var(--rule);padding-block:16px;font-size:12px;color:var(--soft)}
+@media(max-width:760px){.wrap{width:calc(100% - 40px)}.nav{min-height:62px}.hero{grid-template-columns:minmax(0,1fr);padding-block:43px;gap:34px}.flow{box-shadow:5px 5px 0 #dcded1}h1{max-width:11ch}.scope ul{grid-template-columns:1fr}.scope li+li{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}@media(max-width:365px){.wrap{width:calc(100% - 32px)}.brand{font-size:21px}.flowhead,.steps{padding-inline:16px}.cta{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.cta:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="wrap nav" aria-label="Site navigation"><a class="brand" href="../../">Automate<span>IQ</span></a><a class="back" href="../../#pillars">All services</a></nav></header>
+<main>
+<div class="wrap hero">
+<div>
+<p class="eyebrow">n8n workflow diagnosis</p>
+<h1>Find what <span>broke.</span></h1>
+<p class="intro">A workflow used to work. Now it fails, skips data, or creates duplicates. We trace one issue and show you what to check or change next.</p>
+<a class="cta" href="https://www.upwork.com/services/product/2134253350057873172">Order diagnosis on Upwork · from $125</a>
+<p class="micro">Starter: written diagnosis and next steps. No live edits.</p>
+</div>
+<figure class="flow">
+<figcaption class="flowhead"><strong>How a diagnosis works</strong><span class="tag">Illustrative example</span></figcaption>
+<ol class="steps">
+<li><span class="num" aria-hidden="true">01</span><div><strong>The sync runs</strong><small>The trigger fires, but new rows stop appearing.</small></div></li>
+<li><span class="num" aria-hidden="true">02</span><div><strong>The request hits a limit</strong><small>The upstream API returns HTTP 429.</small></div></li>
+<li><span class="num" aria-hidden="true">03</span><div><strong>You get a plan</strong><small>Check the API’s limits, control retries, then retest without duplicating rows.</small></div></li>
+</ol>
+</figure>
+</div>
+<section class="wrap scope" aria-labelledby="included">
+<h2 id="included">What the Starter package covers</h2>
+<ul>
+<li><strong>One workflow, one issue</strong><small>Start with a failed run and an example of the expected result.</small></li>
+<li><strong>Written diagnosis</strong><small>See where the run broke and what the available evidence tells us.</small></li>
+<li><strong>Next steps and retest</strong><small>Know what to try first and how to check the result.</small></li>
+</ul>
+<p>Bring a redacted execution log or test run. Do not send passwords, API keys, or real customer records. The Starter package does not include edits, a rebuild, or production deployment.</p>
+<p><a href="https://www.upwork.com/freelancers/~01099b172a04ea9bde?p=2082027050272612352">See our n8n API-to-Google Sheets work</a> or <a href="../gohighlevel-lead-follow-up/">explore GoHighLevel follow-up setup</a>.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">AutomateIQ · n8n troubleshooting</div></footer>
+</body>
+</html>
