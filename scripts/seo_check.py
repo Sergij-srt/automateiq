@@ -10,7 +10,11 @@ import xml.etree.ElementTree as ET
 
 BASE = "https://sergij-srt.github.io/automateiq/"
 HOST = "sergij-srt.github.io"
-EXPECTED = (BASE,)
+EXPECTED = (
+    BASE,
+    BASE + "services/gohighlevel-lead-follow-up/",
+    BASE + "services/n8n-workflow-diagnosis/",
+)
 SITEMAP = BASE + "sitemap.xml"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 INDEXNOW = "https://api.indexnow.org/indexnow"
@@ -124,7 +128,7 @@ def self_test():
     headers = Message()
     headers["Content-Type"] = "text/html; charset=utf-8"
     page = f'<html><head><link rel="canonical" href="{BASE}"></head></html>'.encode()
-    xml = f'<urlset xmlns="{NS[1:-1]}"><url><loc>{BASE}</loc></url></urlset>'.encode()
+    xml = (f'<urlset xmlns="{NS[1:-1]}">' + ''.join(f'<url><loc>{url}</loc></url>' for url in EXPECTED) + '</urlset>').encode()
     check_page(BASE, 200, headers, page)
     check_sitemap(200, xml)
     require(indexnow_payload(BASE, "examplekey123")["keyLocation"] ==
