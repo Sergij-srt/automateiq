@@ -33,9 +33,9 @@
   <!-- Fonts Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Space+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="editorial.css?v=1">
 
   <!-- Structured Data: Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -129,231 +129,24 @@
   </script>
 </head>
 <body>
-
-  <!-- Studio Header -->
-  <header class="site-header" id="site-header">
-    <div class="container header-container">
-      <a href="#hero" class="brand-logo" aria-label="AutomateIQ Studio">
-        <div class="logo-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 100 100" fill="none">
-            <defs>
-              <linearGradient id="hdrLogoGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fef08a"/>
-                <stop offset="50%" stop-color="#d4af37"/>
-                <stop offset="100%" stop-color="#b8972e"/>
-              </linearGradient>
-            </defs>
-            <polygon points="50,7 87,28.5 87,71.5 50,93 13,71.5 13,28.5" stroke="url(#hdrLogoGold)" stroke-width="4.5" fill="rgba(212, 175, 55, 0.08)" stroke-linejoin="round"/>
-            <path d="M50 25 L29 74 M50 25 L71 74" stroke="url(#hdrLogoGold)" stroke-width="5.5" stroke-linecap="round"/>
-            <path d="M36 57 Q50 49 64 57" stroke="url(#hdrLogoGold)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-            <circle cx="50" cy="24" r="5" fill="#ffffff" stroke="url(#hdrLogoGold)" stroke-width="2"/>
-            <circle cx="50" cy="53" r="3.5" fill="url(#hdrLogoGold)"/>
-          </svg>
-        </div>
-        <div class="logo-text">
-          <span class="brand-name">Automate<span class="text-gradient">IQ</span></span>
-          <span class="brand-tag">Studio</span>
-        </div>
-      </a>
-
-      <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
-        <ul class="nav-list">
-          <li><a href="#pillars" class="nav-link">Services</a></li>
-          <li><a href="#philosophy" class="nav-link">Approach</a></li>
-          <li><a href="#video-intro" class="nav-link">Overview</a></li>
-          <li><a href="#deployments" class="nav-link">Work</a></li>
-          <li><a href="#leadership" class="nav-link">Team</a></li>
-          <li><a href="#faq" class="nav-link">FAQ</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <div class="upwork-badge-pill" title="Serhii Syrotynskyi's Upwork profile">
-          <span class="badge-text">Top Rated • 100% JSS</span>
-        </div>
-        <a href="https://www.upwork.com/freelancers/~01099b172a04ea9bde" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-          <span class="header-cta-label">Upwork profile</span>
-        </a>
-        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-
-    <!-- HERO SECTION (AFM Style: Confident, Editorial, High-Impact) -->
-    <section class="hero-section" id="hero">
-      <div class="container hero-container">
-        
-        <div class="hero-badge-wrap">
-          <span class="studio-tagline">n8n · AI agents · integrations</span>
-        </div>
-
-        <h1 class="hero-title">
-          Make your tools <span class="text-gradient">work together.</span>
-        </h1>
-
-        <p class="hero-subtitle">
-          AutomateIQ builds <strong>n8n and Make workflows</strong>, <strong>AI agents</strong>, and <strong>business integrations</strong> around the way your business works. Led by Serhii Syrotynskyi, an Upwork Top Rated AI Automation Engineer with a 100% Job Success Score.
-        </p>
-
-        <div class="hero-cta-group">
-          <a href="https://www.upwork.com/freelancers/~01099b172a04ea9bde" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-            <span>Message Serhii on Upwork</span>
-          </a>
-          <a href="#deployments" class="btn btn-secondary btn-lg">
-            <span>Explore selected work</span>
-          </a>
-        </div>
-
-        <!-- Executive Proof Strip -->
-        <div class="trust-ribbon">
-          <div class="trust-item">
-            <div class="trust-number text-gradient">100%</div>
-            <div class="trust-label">Upwork Job Success Score</div>
-          </div>
-          <div class="trust-divider"></div>
-          <div class="trust-item">
-            <div class="trust-number text-gradient">Top Rated</div>
-            <div class="trust-label">Upwork profile</div>
-          </div>
-          <div class="trust-divider"></div>
-          <div class="trust-item">
-            <div class="trust-number text-gradient">4.9/5</div>
-            <div class="trust-label">35 Upwork reviews</div>
-          </div>
-          <div class="trust-divider"></div>
-          <div class="trust-item">
-            <div class="trust-number text-gradient">64</div>
-            <div class="trust-label">Jobs on Serhii's profile</div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CORE PILLARS SECTION (AFM 01 / 02 / 03 Pillar Pattern) -->
-    <section class="pillars-section" id="pillars">
-      <div class="container">
-        
-        <div class="section-header-editorial">
-          <span class="section-index">Services</span>
-          <h2 class="editorial-title">Automation for the work slowing your team down</h2>
-          <p class="editorial-subtitle">
-            Connect the tools you already use, reduce repetitive steps, and add AI where it can make a useful difference.
-          </p>
-        </div>
-
-        <div class="pillars-grid">
-          
-          <!-- Pillar 01 -->
-          <article class="pillar-card">
-            <div class="pillar-num">01</div>
-            <div class="pillar-content">
-              <h3 class="pillar-title">AI agents for focused tasks</h3>
-              <p class="pillar-desc">
-                Build agents for tasks such as lead intake, document handling, and customer support. Validate outputs against clear rules and route uncertain cases to a person.
-              </p>
-              <div class="pillar-tags">
-                <span>OpenAI & Anthropic</span>
-                <span>Structured outputs</span>
-                <span>MCP integrations</span>
-                <span>Human review</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Pillar 02 -->
-          <article class="pillar-card">
-            <div class="pillar-num">02</div>
-            <div class="pillar-content">
-              <h3 class="pillar-title">n8n workflows and APIs</h3>
-              <p class="pillar-desc">
-                Connect business apps with n8n, webhooks, and Python services. Add data checks, retries, and alerts to fit the workflow and the systems it depends on.
-              </p>
-              <div class="pillar-tags">
-                <span>n8n & Make</span>
-                <span>Webhooks</span>
-                <span>Python</span>
-                <span>PostgreSQL</span>
-              </div>
-              <p class="pillar-desc" style="margin-top: 1rem;">Already have a workflow that fails? Start with an n8n diagnosis from $125.</p>
-              <a href="https://www.upwork.com/services/product/2134253350057873172" class="btn btn-secondary btn-sm">View n8n diagnosis on Upwork</a>
-            </div>
-          </article>
-
-          <!-- Pillar 03 -->
-          <article class="pillar-card">
-            <div class="pillar-num">03</div>
-            <div class="pillar-content">
-              <h3 class="pillar-title">CRM, ERP, and data sync</h3>
-              <p class="pillar-desc">
-                Keep records in sync across systems such as Simpro, Beds24, HubSpot, and Pipedrive. Prevent duplicate updates and make exceptions easier to find and resolve.
-              </p>
-              <div class="pillar-tags">
-                <span>Simpro</span>
-                <span>Beds24</span>
-                <span>HubSpot & Pipedrive</span>
-                <span>Supabase</span>
-              </div>
-              <p class="pillar-desc" style="margin-top: 1rem;">Need one GoHighLevel follow-up workflow? The fixed-scope package is $195.</p>
-              <a href="https://www.upwork.com/services/product/2134257109046873067" class="btn btn-secondary btn-sm">View GoHighLevel follow-up on Upwork</a>
-            </div>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PHILOSOPHY & HERITAGE MANIFESTO (AFM Narrative Pattern) -->
-    <section class="manifesto-section" id="philosophy">
-      <div class="container">
-        
-        <div class="manifesto-wrapper">
-          <div class="manifesto-header">
-            <span class="section-index">Philosophy</span>
-            <h2 class="manifesto-headline">
-              Built for the <br><span class="text-gradient">exception path.</span>
-            </h2>
-          </div>
-
-          <div class="manifesto-body">
-            <p class="manifesto-lead">
-              A useful automation does more than handle the happy path. It checks the data, shows where a step failed, and gives your team a clear way to recover.
-            </p>
-            <p class="manifesto-text">
-              We start by mapping the current process: what comes in, which systems need to change, and where a person should stay in control.
-            </p>
-            <p class="manifesto-text">
-              Then we build the smallest dependable version, add checks and exception handling where they matter, and document how your team can use it.
-            </p>
-            <div class="manifesto-footer">
-              <div class="manifesto-metric">
-                <span class="metric-big text-gradient">Input</span>
-                <span class="metric-caption">Validate the data</span>
-              </div>
-              <div class="manifesto-metric">
-                <span class="metric-big text-gradient">Errors</span>
-                <span class="metric-caption">Make failures visible</span>
-              </div>
-              <div class="manifesto-metric">
-                <span class="metric-big text-gradient">People</span>
-                <span class="metric-caption">Keep review where needed</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CINEMATIC VIDEO SHOWCASE -->
-    <section class="video-showcase-section" id="video-intro">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header"><div class="container header-inner"><a href="#hero" class="brand" aria-label="AutomateIQ home"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><rect width="40" height="40" rx="9" fill="#152019"/><path d="M9 28 20 10l11 18M13 23h14" fill="none" stroke="#def467" stroke-width="2"/><circle cx="20" cy="10" r="2.4" fill="#def467"/><circle cx="31" cy="28" r="2.4" fill="#def467"/></svg><span>Automate<span class="word-iq">IQ</span><small>WORKFLOW STUDIO</small></span></a><nav class="nav-menu" id="nav-menu" aria-label="Main navigation"><a class="nav-link" href="#pillars">Services</a><a class="nav-link" href="#deployments">Work</a><a class="nav-link" href="#philosophy">Process</a><a class="nav-link" href="#leadership">Team</a></nav><div class="head-actions"><button type="button" id="btn-open-audit-header" class="btn btn-primary"><span>Start a project</span><b aria-hidden="true">↗</b></button><button type="button" id="mobile-toggle" class="mobile-toggle" aria-label="Toggle navigation menu" aria-controls="nav-menu" aria-expanded="false"><span></span><span></span></button></div></div></header>
+<main id="main">
+<section class="hero-section container" id="hero"><div class="hero-content"><p class="rail hero-rail"><i></i> INDEPENDENT AUTOMATION STUDIO</p><h1>Make your tools<br class="wide"> <em>work together.</em></h1><p class="hero-desc">We build n8n workflows, GoHighLevel follow-ups, and API integrations for the work your team keeps doing by hand.</p><div class="actions"><button type="button" id="btn-open-audit-hero" class="btn btn-primary"><span>Tell us what’s stuck</span><b aria-hidden="true">↗</b></button><a class="text-link" href="#deployments">See recent work <span aria-hidden="true">↗</span></a></div></div><div class="specimen">
+<div class="spec-head"><span>FIG. 01 &nbsp;/&nbsp; WORKFLOW STUDY</span><span><i></i> ILLUSTRATION</span></div>
+<div class="board">
+<svg class="circuit" aria-hidden="true" viewBox="0 0 600 430" preserveAspectRatio="none"><defs><linearGradient id="wire"><stop stop-color="#7f915c"/><stop offset="1" stop-color="#def467"/></linearGradient></defs><path d="M0 62H100a26 26 0 0 1 26 26v48m0 56v27a24 24 0 0 0 24 24h98m64 0h110a24 24 0 0 0 24-24v-34m0-51v-26a26 26 0 0 1 26-26h128M280 270v51a26 26 0 0 0 26 26h294" fill="none" stroke="url(#wire)" stroke-width="1.4"/><path d="M1 321h115a38 38 0 0 0 38-38v-12M486 430v-53M531 0v37" fill="none" stroke="#607152" stroke-dasharray="3 6"/><g fill="#def467"><circle cx="126" cy="131" r="3"/><circle cx="446" cy="135" r="3"/><circle cx="561" cy="347" r="3"/></g></svg>
+<span class="board-coordinate coord-a">A / 01</span><span class="board-coordinate coord-b">B / 02</span>
+<div class="board-node node-a"><span class="node-icon">↳</span><div><small>01 / INTAKE</small><strong>New inquiry</strong></div></div>
+<div class="board-node node-b"><span class="node-icon">⌘</span><div><small>02 / CRM</small><strong>Route lead</strong></div></div>
+<div class="board-node node-c"><span class="node-icon">✓</span><div><small>03 / REPLY</small><strong>Stop follow-up</strong></div></div>
+</div>
+<div class="spec-foot"><span>FORM → CRM → FOLLOW-UP</span><span>DEMO / NOT LIVE DATA</span></div></div></section>
+<div class="container credentials"><div><span class="micro">THE TOOLKIT</span><div class="tools-line"><span>n8n</span><span>GoHighLevel</span><span>Make</span><span>REST APIs</span></div></div><a href="https://www.upwork.com/freelancers/~01099b172a04ea9bde" class="verify"><span class="micro">SERHII ON UPWORK</span><strong>Top Rated <b aria-hidden="true">↗</b></strong></a></div>
+<section class="container content-section" id="pillars"><p class="rail"><span>01</span> SERVICES</p><div class="section-heading"><h2>Start with <em>one workflow.</em></h2><p>Clear scope, fixed price, and a test you can check yourself. Pick a service or bring us a workflow that doesn’t fit the list.</p></div><div class="service-list"><article class="service-row"><span class="micro row-n">01 /</span><div><h3>n8n workflow diagnosis</h3><p>One broken workflow. Find the cause and get a clear plan to fix it.</p></div><strong class="price">From $125</strong><div><a class="text-link" href="https://www.upwork.com/services/product/2134253350057873172">View on Upwork <span aria-hidden="true">↗</span></a></div></article><article class="service-row"><span class="micro row-n">02 /</span><div><h3>GoHighLevel follow-up</h3><p>Send up to two follow-up emails and stop the sequence as soon as a lead replies.</p></div><strong class="price">$195</strong><div><a class="text-link" href="https://www.upwork.com/services/product/2134257109046873067">View on Upwork <span aria-hidden="true">↗</span></a><a class="detail-link" href="services/gohighlevel-lead-follow-up/">See what’s included</a></div></article><article class="service-row"><span class="micro row-n">03 /</span><div><h3>REST API → Google Sheets</h3><p>Sync one endpoint to one sheet, with duplicate checks and an alert if the sync fails.</p></div><strong class="price">$225</strong><div><a class="text-link" href="https://www.upwork.com/services/product/2134257345396674324">View on Upwork <span aria-hidden="true">↗</span></a></div></article><article class="service-row"><span class="micro row-n">04 /</span><div><h3>Booking workflow prototype</h3><p>Test booking and unavailable times in Beds24 or Google Calendar before going live.</p></div><strong class="price">$295</strong><div><a class="text-link" href="https://www.upwork.com/services/product/2134257778900553715">View on Upwork <span aria-hidden="true">↗</span></a></div></article></div><p class="service-note">Need an AI assistant, an email authentication audit, or a different CRM setup? <a class="text-link" href="#contact">Tell us what you need <span aria-hidden="true">↗</span></a></p></section>
+<section class="work-band" id="deployments"><div class="container content-section"><p class="rail"><span>02</span> SELECTED WORK</p><div class="section-heading"><h2>What it looks like<br><em>in practice.</em></h2><p>Three examples of the work we build. Client data is private, and the diagrams show the flow without exposing records.</p></div><div class="work-grid"><article class="case-card case-1"><div class="case-art"><div class="case-stamp"><span>PLATE 01</span><span aria-hidden="true">✳</span></div><div class="case-flow"><span><small>01</small>Form or call</span><span><small>02</small>GoHighLevel</span><span><small>03</small>Lead owner</span></div></div><div class="case-copy"><p class="micro">CRM / LEGAL SERVICES</p><h3>Leads reach the right person.</h3><p>Form submissions and calls feed one CRM pipeline. Missed calls trigger an SMS; automated follow-up stops when the lead replies.</p><a class="text-link" href="https://www.upwork.com/freelancers/~01099b172a04ea9bde?p=1989291591436500992">See portfolio <span aria-hidden="true">↗</span></a></div></article><article class="case-card case-2"><div class="case-art"><div class="case-stamp"><span>PLATE 02</span><span aria-hidden="true">✳</span></div><div class="case-flow"><span><small>01</small>Guest request</span><span><small>02</small>Check dates</span><span><small>03</small>Book or hand off</span></div></div><div class="case-copy"><p class="micro">HOSPITALITY / BEDS24</p><h3>Check the calendar before booking.</h3><p>A booking assistant looks up availability through the Beds24 API, answers from a shared knowledge base, and hands off requests it can’t resolve.</p><a class="text-link" href="#simulator">Try the workflow demo <span aria-hidden="true">↗</span></a></div></article><article class="case-card case-3"><div class="case-art"><div class="case-stamp"><span>PLATE 03</span><span aria-hidden="true">✳</span></div><div class="case-flow"><span><small>01</small>REST API</span><span><small>02</small>n8n</span><span><small>03</small>Google Sheets</span></div></div><div class="case-copy"><p class="micro">REPORTING / REST API</p><h3>Reports update without copy-paste.</h3><p>n8n pulls data from an API into Google Sheets. If a run fails, the workflow alerts the team instead of leaving a stale report unnoticed.</p><a class="text-link" href="https://www.upwork.com/freelancers/~01099b172a04ea9bde?p=2082027050272612352">See portfolio <span aria-hidden="true">↗</span></a></div></article></div></div></section>
+<section class="container content-section" id="philosophy"><p class="rail"><span>03</span> HOW WE WORK</p><div class="section-heading"><h2>Plan for <em>the exceptions.</em></h2><p>A workflow is only useful if your team knows what happens when something fails.</p></div><div class="process-grid"><article><span>01 / MAP</span><h3>Find the repeat work</h3><p>Walk us through one typical request and the tools it touches. We agree on what done looks like.</p></article><article><span>02 / BUILD</span><h3>Test the messy cases</h3><p>We check normal runs and cases like duplicate records, missing fields, or an API that stops responding.</p></article><article><span>03 / HANDOVER</span><h3>Leave you in control</h3><p>You get the workflow, a walkthrough, and a clear way to tell when it needs attention.</p></article></div></section>
+<section class="video-showcase-section" id="video-intro">
       <div class="container">
         <div class="section-header-editorial text-center">
           <span class="section-index">Overview Reel</span>
@@ -365,7 +158,7 @@
 
         <div class="video-player-card glass-panel">
           <div class="video-wrapper">
-            <video controls playsinline preload="metadata" poster="images/portfolio-showcase.jpg" class="brand-video-player" width="1920" height="1080">
+            <video controls playsinline preload="none" poster="images/portfolio-showcase.jpg" class="brand-video-player" width="1920" height="1080">
               <source src="images/automateiq-agency-intro.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
@@ -379,237 +172,7 @@
         </div>
       </div>
     </section>
-
-    <!-- FEATURED DEPLOYMENTS / CASE STUDIES (AFM Blueprint Showcase) -->
-    <section class="deployments-section" id="deployments">
-      <div class="container">
-        
-        <div class="section-header-editorial">
-          <span class="section-index">Selected work</span>
-          <h2 class="editorial-title">Practical workflows for everyday operations</h2>
-          <p class="editorial-subtitle">
-            Examples of the systems AutomateIQ works on. Client details stay private; project scope and results vary.
-          </p>
-        </div>
-
-        <div class="deployments-grid">
-          
-          <!-- Blueprint 01 -->
-          <div class="deployment-card">
-            <div class="dep-header">
-              <span class="dep-index">01</span>
-              <span class="dep-category">Field services & finance</span>
-            </div>
-            <h3 class="dep-title">Simpro work-order to invoice flow</h3>
-            <p class="dep-desc">
-              Connect contractor job updates with Simpro and accounting. Check required fields and attachments, prepare invoice records, and sync payment status to reduce repeat data entry.
-            </p>
-            <div class="dep-metrics-row">
-              <div class="dep-metric">
-                <span class="dep-metric-val text-gradient">Jobs</span>
-                <span class="dep-metric-lbl">Capture contractor updates</span>
-              </div>
-              <div class="dep-metric">
-                <span class="dep-metric-val text-gradient">Checks</span>
-                <span class="dep-metric-lbl">Validate fields and files</span>
-              </div>
-              <div class="dep-metric">
-                <span class="dep-metric-val text-gradient">Billing</span>
-                <span class="dep-metric-lbl">Sync finance status</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Blueprint 02 -->
-          <div class="deployment-card">
-            <div class="dep-header">
-              <span class="dep-index">02</span>
-              <span class="dep-category">Hospitality operations</span>
-            </div>
-            <h3 class="dep-title">Beds24 booking and guest workflow</h3>
-            <p class="dep-desc">
-              Connect booking updates with guest messages and housekeeping tasks. Automate routine steps and give the team a clear path to review requests that need attention.
-            </p>
-            <div class="dep-metrics-row">
-              <div class="dep-metric">
-                <span class="dep-metric-val text-gradient">Bookings</span>
-                <span class="dep-metric-lbl">Sync reservation updates</span>
-              </div>
-              <div class="dep-metric">
-                <span class="dep-metric-val text-gradient">Guest</span>
-                <span class="dep-metric-lbl">Handle routine requests</span>
-              </div>
-              <div class="dep-metric">
-                <span class="dep-metric-val text-gradient">Team</span>
-                <span class="dep-metric-lbl">Update housekeeping tasks</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Blueprint 03 -->
-          <div class="deployment-card">
-            <div class="dep-header">
-              <span class="dep-index">03</span>
-              <span class="dep-category">Lead operations</span>
-            </div>
-            <h3 class="dep-title">Lead enrichment and CRM routing</h3>
-            <p class="dep-desc">
-              Enrich incoming leads, apply qualification rules, create or update CRM records, and notify the right person so follow-up can start with useful context.
-            </p>
-            <div class="dep-metrics-row">
-              <div class="dep-metric">
-                <span class="dep-metric-val text-gradient">New leads</span>
-                <span class="dep-metric-lbl">Collect each new lead</span>
-              </div>
-              <div class="dep-metric">
-                <span class="dep-metric-val text-gradient">Qualify</span>
-                <span class="dep-metric-lbl">Apply your sales rules</span>
-              </div>
-              <div class="dep-metric">
-                <span class="dep-metric-val text-gradient">Route</span>
-                <span class="dep-metric-lbl">Notify the right owner</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- EXECUTIVE LEADERSHIP DOSSIERS (AFM High-Authority Profile Pattern) -->
-    <section class="leadership-section" id="leadership">
-      <div class="container">
-        
-        <div class="section-header-editorial">
-          <span class="section-index">Leadership</span>
-          <h2 class="editorial-title">People behind the work</h2>
-          <p class="editorial-subtitle">
-            Work directly with the people shaping and building your workflow.
-          </p>
-        </div>
-
-        <div class="leadership-dossiers">
-          
-          <!-- Serhii Syrotynskyi Dossier -->
-          <article class="leader-dossier">
-            <div class="leader-media">
-              <img src="images/serhii-syrotynskyi.jpg" alt="Serhii Syrotynskyi — Founder & AI Automation Engineer" class="leader-portrait">
-              <div class="leader-credentials-badge">
-                <span>Top Rated • 100% JSS</span>
-              </div>
-            </div>
-            
-            <div class="leader-content">
-              <div class="leader-header-row">
-                <div>
-                  <h3 class="leader-name">Serhii Syrotynskyi</h3>
-                  <div class="leader-title">Founder & AI Automation Engineer</div>
-                </div>
-                <div class="leader-degree">MTech, Automation & Computer-Integrated Technologies</div>
-              </div>
-
-              <div class="leader-bio-text">
-                <p>
-                  Serhii leads AutomateIQ and builds AI agents, n8n and Make workflows, and integrations for business operations. His Upwork profile shows Top Rated status, a 100% Job Success Score, 4.9/5 across 35 reviews, 64 total jobs, and 542 hours.
-                </p>
-                <p>
-                  His work includes connecting systems such as Simpro, Beds24, and HubSpot, and adding validation and exception handling so teams can see what happened when a workflow needs attention.
-                </p>
-              </div>
-
-              <div class="leader-specs-grid">
-                <div class="spec-box">
-                  <span class="spec-label">Focus</span>
-                  <span class="spec-value">AI agents, n8n & API integrations</span>
-                </div>
-                <div class="spec-box">
-                  <span class="spec-label">Upwork status</span>
-                  <span class="spec-value">Top Rated • 100% JSS</span>
-                </div>
-                <div class="spec-box">
-                  <span class="spec-label">Client rating</span>
-                  <span class="spec-value">4.9/5 • 35 reviews</span>
-                </div>
-              </div>
-
-              <div class="leader-actions">
-                <a href="https://www.linkedin.com/in/serhii-syrotynskyi-588069263" target="_blank" rel="noopener noreferrer" class="dossier-btn" title="LinkedIn Profile">
-                  <span>LinkedIn</span>
-                </a>
-                <a href="https://wa.me/380993163370" target="_blank" rel="noopener noreferrer" class="dossier-btn" title="Direct WhatsApp">
-                  <span>WhatsApp</span>
-                </a>
-                <a href="https://t.me/s_e_r_g_00" target="_blank" rel="noopener noreferrer" class="dossier-btn" title="Telegram">
-                  <span>Telegram</span>
-                </a>
-                <a href="https://www.upwork.com/freelancers/~01099b172a04ea9bde" target="_blank" rel="noopener noreferrer" class="dossier-btn dossier-btn-primary" title="Verified Upwork Profile">
-                  <span>View Upwork profile →</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Andriy Syrotynskyi Dossier -->
-          <article class="leader-dossier">
-            <div class="leader-media">
-              <img src="images/andrii-syrotynskyi.jpg" alt="Andriy Syrotynskyi — Automation & CRM Specialist" class="leader-portrait">
-              <div class="leader-credentials-badge">
-                <span>Agency Specialist</span>
-              </div>
-            </div>
-            
-            <div class="leader-content">
-              <div class="leader-header-row">
-                <div>
-                  <h3 class="leader-name">Andriy Syrotynskyi</h3>
-                  <div class="leader-title">Automation & CRM Systems Specialist</div>
-                </div>
-                <div class="leader-degree">MTech & BTech, Automation Technologies</div>
-              </div>
-
-              <div class="leader-bio-text">
-                <p>
-                  Andriy focuses on CRM structure, reporting, and workflow automation across n8n, Make, APIs, and business databases.
-                </p>
-                <p>
-                  He works on the data flow between systems, helping teams keep records consistent and making handoffs easier to manage.
-                </p>
-              </div>
-
-              <div class="leader-specs-grid">
-                <div class="spec-box">
-                  <span class="spec-label">Core Specialization</span>
-                  <span class="spec-value">CRM Architecture & Database Sync</span>
-                </div>
-                <div class="spec-box">
-                  <span class="spec-label">Integration Stack</span>
-                  <span class="spec-value">n8n, Make.com, Zapier, Webhooks</span>
-                </div>
-                <div class="spec-box">
-                  <span class="spec-label">Specialization</span>
-                  <span class="spec-value">CRM & workflow automation</span>
-                </div>
-              </div>
-
-              <div class="leader-actions">
-                <a href="https://www.upwork.com/freelancers/~0160f6e8379319dff4" target="_blank" rel="noopener noreferrer" class="dossier-btn dossier-btn-primary" title="Verified Upwork Profile">
-                  <span>View Upwork profile →</span>
-                </a>
-                <button type="button" class="dossier-btn" id="btn-consult-andriy">
-                  <span>Schedule Consultation</span>
-                </button>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- INTERACTIVE SIMULATOR & FINANCIAL IMPACT TERMINAL -->
-    <section class="terminal-section" id="simulator">
+<section class="terminal-section" id="simulator">
       <div class="container">
         
         <div class="section-header-editorial text-center">
@@ -767,14 +330,13 @@
 
       </div>
     </section>
-
-    <!-- EXECUTIVE FAQ (Native <details name="faq">) -->
-    <section class="faq-section" id="faq">
+<section class="container content-section" id="leadership"><p class="rail"><span>04</span> THE TEAM</p><div class="section-heading"><h2>Meet the <em>builders.</em></h2><p>Work directly with the people who scope, build, and test your automation.</p></div><div class="people"><article class="person"><img src="images/serhii-syrotynskyi.jpg" alt="Serhii Syrotynskyi" loading="lazy" width="320" height="360"><div><p class="micro">FOUNDER / AUTOMATION</p><h3>Serhii Syrotynskyi</h3><p>Builds n8n workflows, AI assistants, and integrations that handle real business processes.</p><a class="text-link" href="https://www.upwork.com/freelancers/~01099b172a04ea9bde">Upwork profile <span aria-hidden="true">↗</span></a> &nbsp; <a class="text-link" href="https://www.linkedin.com/in/serhii-syrotynskyi-588069263">LinkedIn <span aria-hidden="true">↗</span></a></div></article><article class="person"><img src="images/andrii-syrotynskyi.jpg" alt="Andriy Syrotynskyi" loading="lazy" width="320" height="360"><div><p class="micro">CRM / DATA SYSTEMS</p><h3>Andriy Syrotynskyi</h3><p>Works on CRM structure, reporting, and keeping records consistent across tools.</p><a class="text-link" href="https://www.upwork.com/freelancers/~0160f6e8379319dff4">Upwork profile <span aria-hidden="true">↗</span></a><button type="button" id="btn-consult-andriy" class="text-link">Ask about CRM <span aria-hidden="true">↗</span></button></div></article></div></section>
+<section class="faq-section" id="faq">
       <div class="container faq-container">
         
         <div class="section-header-editorial text-center">
           <span class="section-index">Inquiries</span>
-          <h2 class="editorial-title">Frequently Answered Questions</h2>
+          <h2 class="editorial-title">Good to know.</h2>
         </div>
 
         <div class="faq-accordion">
@@ -818,117 +380,16 @@
 
       </div>
     </section>
-
-    <!-- FINAL CONVERSATION CTA (AFM Creator Studio Pattern) -->
-    <section class="conversation-cta-section" id="contact">
-      <div class="container">
-        <div class="conversation-card text-center">
-          <span class="section-index">Start on Upwork</span>
-          <h2 class="conversation-headline">Have a workflow in mind?</h2>
-          <p class="conversation-sub">
-            Describe the current steps and tools. We’ll discuss a practical first version and whether it fits our team.
-          </p>
-          <div class="conversation-actions">
-            <button type="button" class="btn btn-primary btn-lg" id="btn-open-audit-footer">
-              <span>Request a project review</span>
-            </button>
-            <a href="https://wa.me/380993163370" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
-              <span>WhatsApp Direct</span>
-            </a>
-            <a href="https://t.me/s_e_r_g_00" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
-              <span>Telegram Direct</span>
-            </a>
-            <a href="https://www.upwork.com/freelancers/~01099b172a04ea9bde" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
-              <span>Message on Upwork</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- STUDIO FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-container">
-      <div class="footer-left">
-        <div class="brand-logo">
-          <div class="logo-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 100 100" fill="none">
-              <polygon points="50,7 87,28.5 87,71.5 50,93 13,71.5 13,28.5" stroke="url(#hdrLogoGold)" stroke-width="5" fill="rgba(212, 175, 55, 0.08)" stroke-linejoin="round"/>
-              <path d="M50 25 L29 74 M50 25 L71 74" stroke="url(#hdrLogoGold)" stroke-width="6" stroke-linecap="round"/>
-              <path d="M36 57 Q50 49 64 57" stroke="url(#hdrLogoGold)" stroke-width="5" stroke-linecap="round" fill="none"/>
-              <circle cx="50" cy="24" r="5" fill="#ffffff" stroke="url(#hdrLogoGold)" stroke-width="2"/>
-              <circle cx="50" cy="53" r="3.5" fill="url(#hdrLogoGold)"/>
-            </svg>
-          </div>
-          <span class="brand-name">Automate<span class="text-gradient">IQ</span></span>
-        </div>
-        <p class="footer-tagline">
-          AI agents, n8n workflows, and integrations built around real business processes.
-        </p>
-      </div>
-
-      <div class="footer-links">
-        <div class="footer-col">
-          <div class="footer-col-title">Navigation</div>
-          <ul>
-            <li><a href="#pillars">Services</a></li>
-            <li><a href="#philosophy">Approach</a></li>
-            <li><a href="#video-intro">Overview</a></li>
-            <li><a href="#deployments">Work</a></li>
-            <li><a href="#leadership">Team</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <div class="footer-col-title">Direct Channels</div>
-          <ul class="footer-contact-list">
-            <li>
-              <a href="https://wa.me/380993163370" target="_blank" rel="noopener noreferrer" class="footer-direct-link">
-                <span>WhatsApp: +380 99 316 3370</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://t.me/s_e_r_g_00" target="_blank" rel="noopener noreferrer" class="footer-direct-link">
-                <span>Telegram: @s_e_r_g_00</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/in/serhii-syrotynskyi-588069263" target="_blank" rel="noopener noreferrer" class="footer-direct-link">
-                <span>LinkedIn: Serhii Syrotynskyi</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <div class="footer-col-title">Serhii on Upwork</div>
-          <ul>
-            <li><span class="badge-pill-sub">Top Rated • 100% JSS</span></li>
-            <li><span class="badge-pill-sub">4.9/5 • 35 reviews</span></li>
-            <li><span class="badge-pill-sub">64 jobs • 542 hours</span></li>
-            <li><a href="https://www.upwork.com/freelancers/~01099b172a04ea9bde" target="_blank" rel="noopener noreferrer" class="link-accent">View profile on Upwork →</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    
-    <div class="footer-bottom">
-      <div class="container footer-bottom-container">
-        <div class="copyright">© <span id="current-year">2026</span> AutomateIQ Studio. All rights reserved.</div>
-        <div class="footer-meta">n8n · AI agents · business integrations</div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- MULTI-STEP AUDIT & LEAD FUNNEL MODAL -->
-  <dialog class="audit-dialog" id="audit-dialog" aria-labelledby="dialog-title">
+<section id="contact" class="contact-band"><div class="container contact-inner"><div><p class="rail"><span>06</span> NEXT STEP</p><h2>What keeps landing<br> <em>back on your desk?</em></h2></div><div><p>Tell us what you do by hand, which tools are involved, and where it gets stuck. We’ll suggest a practical first step.</p><div class="actions"><button type="button" id="btn-open-audit-footer" class="btn btn-primary"><span>Send project details</span><b aria-hidden="true">↗</b></button><a class="text-link" href="https://www.upwork.com/freelancers/~01099b172a04ea9bde">Message on Upwork <span aria-hidden="true">↗</span></a></div></div></div></section>
+</main>
+<footer class="container footer"><div><a href="#hero" class="brand" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36"><rect width="40" height="40" rx="9" fill="#152019"/><path d="M9 28 20 10l11 18M13 23h14" fill="none" stroke="#def467" stroke-width="2"/><circle cx="20" cy="10" r="2.4" fill="#def467"/><circle cx="31" cy="28" r="2.4" fill="#def467"/></svg><span>Automate<span class="word-iq">IQ</span><small>WORKFLOW STUDIO</small></span></a><p>n8n · CRM · API integrations</p></div><div class="footer-nav"><a class="text-link" href="#video-intro">Studio overview <span aria-hidden="true">↗</span></a><a class="text-link" href="#faq">FAQ <span aria-hidden="true">↗</span></a><a class="text-link" href="https://t.me/s_e_r_g_00">Telegram <span aria-hidden="true">↗</span></a><a class="text-link" href="https://wa.me/380993163370">WhatsApp <span aria-hidden="true">↗</span></a></div><small>© <span id="current-year">2026</span> AutomateIQ Studio</small></footer>
+<dialog class="audit-dialog" id="audit-dialog" aria-labelledby="dialog-title">
     <div class="dialog-card glass-panel">
       
       <div class="dialog-header">
         <div class="dialog-step-indicator">
           <span class="step-badge" id="dialog-step-badge">Step 1 of 3</span>
-          <h3 class="dialog-title" id="dialog-title">Request Architecture Audit</h3>
+          <h3 class="dialog-title" id="dialog-title">Tell us about your project</h3>
         </div>
         <button type="button" class="btn-close-dialog" id="btn-close-dialog" aria-label="Close dialog">✕</button>
       </div>
@@ -1115,7 +576,5 @@
 
     </div>
   </dialog>
-
-  <script src="app.js?v=2"></script>
-</body>
-</html>
+<script src="app.js?v=2"></script>
+</body></html>
