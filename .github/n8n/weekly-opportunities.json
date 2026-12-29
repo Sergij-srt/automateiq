@@ -1,0 +1,136 @@
+{
+  "name": "AutomateIQ | Weekly opportunity queue",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "name": "Run manually",
+      "id": "a0000000-0000-4000-8000-000000000001",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 12 * * 1"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "name": "Scheduled (Kyiv)",
+      "id": "a0000000-0000-4000-8000-000000000002",
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://raw.githubusercontent.com/Sergij-srt/automateiq/main/.github/seo/prospects.csv",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "AutomateIQ-Personal-SEO/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "*/*"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "Public prospect registry",
+      "onError": "continueRegularOutput",
+      "id": "a0000000-0000-4000-8000-000000000003",
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = name => $(name).first().json;\nfunction body(r){return typeof r.body===\"string\"?r.body:(typeof r.data===\"string\"?r.data:\"\");}\nfunction status(r){return Number(r.statusCode||0);}\nfunction checkResponse(r){return status(r)===200;}\nfunction parseCSV(text){\n if(text.length>131072) throw Error(\"registry too large\");\n const out=[];let row=[],field=\"\",quoted=false;\n for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='\"'){if(text[i+1]==='\"'){field+='\"';i++;}else quoted=false;}else field+=c;}\n else if(c==='\"'&&field===\"\") quoted=true;\n else if(c===\",\"){row.push(field);field=\"\";}\n else if(c===\"\\n\"){row.push(field.replace(/\\r$/,\"\"));out.push(row);row=[];field=\"\";}\n else field+=c;}\n if(quoted)throw Error(\"unclosed quoted field\");if(field||row.length){row.push(field.replace(/\\r$/,\"\"));out.push(row);}\n if(!out.length)throw Error(\"empty CSV\");const header=out.shift();if(out.some(r=>r.length!==header.length))throw Error(\"invalid CSV rows\");return {header,rows:out.map(r=>Object.fromEntries(header.map((key,i)=>[key,r[i]])))};\n}\n\nconst r=result(\"Public prospect registry\");if(!checkResponse(r))throw Error(\"Prospect registry HTTP \"+status(r));\nconst p=parseCSV(body(r));if(p.header.join(\",\")!==\"id,name,channel,status,priority,entry_url,evidence_url,next_step\")throw Error(\"Unexpected registry schema\");if(p.rows.length>50)throw Error(\"More than 50 curated opportunities\");\nconst seen=new Set(),urls=new Set();for(const row of p.rows){\n const url=row.entry_url.replace(/\\/$/,\"\").toLowerCase();\n if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.id)||seen.has(row.id)||urls.has(url))throw Error(\"Invalid/duplicate prospect\");\n if(![\"prospect\",\"blocked\",\"research_needed\"].includes(row.status)||![\"directory\",\"partner\",\"editorial\",\"template\"].includes(row.channel)||![\"1\",\"2\",\"3\"].includes(row.priority))throw Error(\"Invalid classification\");\n for(const k of [\"entry_url\",\"evidence_url\"])if(!/^https:\\/\\/[a-z0-9.-]+\\.[a-z]{2,}(?:\\/[^\\s?#]*)?$/i.test(row[k]))throw Error(\"Invalid public evidence URL\");\n seen.add(row.id);urls.add(url);\n}\nconst sorted=p.rows.sort((a,b)=>Number(a.priority)-Number(b.priority)||a.id.localeCompare(b.id));\nreturn [{json:{check:\"weekly_opportunities\",checkedAt:new Date().toISOString(),count:sorted.length,reviewQueue:sorted.filter(r=>r.status===\"prospect\"),blocked:sorted.filter(r=>r.status===\"blocked\"),researchNeeded:sorted.filter(r=>r.status===\"research_needed\"),approval:\"Human checks eligibility, zero cost and recipient, approves a specific draft before any submission or outreach. No external site fetched; this is a review queue, not outreach or fresh discovery.\"}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Opportunity review queue",
+      "id": "a0000000-0000-4000-8000-000000000004",
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Public prospect registry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled (Kyiv)": {
+      "main": [
+        [
+          {
+            "node": "Public prospect registry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Public prospect registry": {
+      "main": [
+        [
+          {
+            "node": "Opportunity review queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Kyiv",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "executionTimeout": 120
+  },
+  "pinData": {}
+}

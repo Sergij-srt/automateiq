@@ -1,0 +1,26 @@
+name: Personal n8n bundle validation
+on:
+  pull_request:
+    paths:
+      - '.github/n8n/**'
+      - '.github/workflows/n8n-workflow-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/n8n/**'
+      - '.github/workflows/n8n-workflow-check.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check workflow shape, JS code, and negative fixtures
+        run: node .github/n8n/test-workflows.cjs
+      - name: Check live website after main merge
+        if: github.ref == 'refs/heads/main'
+        run: node .github/n8n/test-workflows.cjs --live

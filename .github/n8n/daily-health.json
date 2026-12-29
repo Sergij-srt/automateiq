@@ -1,0 +1,298 @@
+{
+  "name": "AutomateIQ | Daily SEO health",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "name": "Run manually",
+      "id": "a0000000-0000-4000-8000-000000000001",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "15 9 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "name": "Scheduled (Kyiv)",
+      "id": "a0000000-0000-4000-8000-000000000002",
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://sergij-srt.github.io/automateiq/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "AutomateIQ-Personal-SEO/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "*/*"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "Home",
+      "onError": "continueRegularOutput",
+      "id": "a0000000-0000-4000-8000-000000000003",
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://sergij-srt.github.io/automateiq/services/gohighlevel-lead-follow-up/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "AutomateIQ-Personal-SEO/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "*/*"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "GHL service",
+      "onError": "continueRegularOutput",
+      "id": "a0000000-0000-4000-8000-000000000004",
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://sergij-srt.github.io/automateiq/services/n8n-workflow-diagnosis/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "AutomateIQ-Personal-SEO/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "*/*"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "n8n service",
+      "onError": "continueRegularOutput",
+      "id": "a0000000-0000-4000-8000-000000000005",
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://sergij-srt.github.io/automateiq/sitemap.xml",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "AutomateIQ-Personal-SEO/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "*/*"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "Sitemap",
+      "onError": "continueRegularOutput",
+      "id": "a0000000-0000-4000-8000-000000000006",
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = name => $(name).first().json;\nfunction body(r){return typeof r.body===\"string\"?r.body:(typeof r.data===\"string\"?r.data:\"\");}\nfunction status(r){return Number(r.statusCode||0);}\nfunction checkResponse(r){return status(r)===200;}\n\nconst targets=[\"https://sergij-srt.github.io/automateiq/\",\"https://sergij-srt.github.io/automateiq/services/gohighlevel-lead-follow-up/\",\"https://sergij-srt.github.io/automateiq/services/n8n-workflow-diagnosis/\"];\nconst names=[\"Home\",\"GHL service\",\"n8n service\"];\nfunction attrs(tag){const a={};for(const m of tag.matchAll(/([\\w:-]+)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))/g))a[m[1].toLowerCase()]=m[2]??m[3]??m[4];return a;}\nfunction checkPage(r,url){\n const html=body(r);const head=html.match(/<head\\b[^>]*>([\\s\\S]*?)<\\/head>/i)?.[1]||\"\";\n const canon=[...head.matchAll(/<link\\b[^>]*>/ig)].map(x=>attrs(x[0])).filter(a=>(a.rel||\"\").toLowerCase().split(/\\s+/).includes(\"canonical\")).map(a=>a.href);\n const directives=[...head.matchAll(/<meta\\b[^>]*>/ig)].map(x=>attrs(x[0])).filter(a=>[\"robots\",\"googlebot\",\"bingbot\",\"oai-searchbot\"].includes((a.name||\"\").toLowerCase())).map(a=>a.content||\"\");\n for(const [k,v] of Object.entries(r.headers||{}))if(k.toLowerCase()===\"x-robots-tag\")directives.push(String(v));\n const issues=[];if(!checkResponse(r))issues.push(\"HTTP \"+status(r));if(!html||html.length>1048576)issues.push(\"empty/oversized HTML\");\n if(canon.length!==1||canon[0]!==url)issues.push(\"self canonical missing or wrong\");\n if(directives.some(d=>/(?:^|[\\s,:])(?:noindex|none)(?:$|[\\s,;])/i.test(d)))issues.push(\"index block\");\n if(!/<h1\\b[^>]*>/i.test(html))issues.push(\"H1 missing\");\n return {url,status:status(r),issues};\n}\nconst pages=names.map((n,i)=>checkPage(result(n),targets[i]));\nconst sr=result(\"Sitemap\"),xml=body(sr);const locs=[...xml.matchAll(/<loc\\s*>([^<]+)<\\/loc>/g)].map(m=>m[1].trim());\nconst sitemapOK=checkResponse(sr)&&/<urlset\\b/.test(xml)&&locs.length===targets.length&&Array.from(new Set(locs)).sort().join(\"|\")===targets.slice().sort().join(\"|\");\nconst ok=pages.every(p=>!p.issues.length)&&sitemapOK;\nreturn [{json:{check:\"daily_seo\",checkedAt:new Date().toISOString(),status:ok?\"healthy\":\"review_required\",pages,sitemap:{status:status(sr),urls:locs,expected:targets,ok:sitemapOK},note:\"Technical availability only; does not prove indexation or rank.\"}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "SEO health report",
+      "id": "a0000000-0000-4000-8000-000000000007",
+      "position": [
+        1200,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Home",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled (Kyiv)": {
+      "main": [
+        [
+          {
+            "node": "Home",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Home": {
+      "main": [
+        [
+          {
+            "node": "GHL service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GHL service": {
+      "main": [
+        [
+          {
+            "node": "n8n service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "n8n service": {
+      "main": [
+        [
+          {
+            "node": "Sitemap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sitemap": {
+      "main": [
+        [
+          {
+            "node": "SEO health report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Kyiv",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "executionTimeout": 120
+  },
+  "pinData": {}
+}
