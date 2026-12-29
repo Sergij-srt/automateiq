@@ -223,7 +223,15 @@ def load_rows(path):
                      row.get("label", "").strip()))
         if len(rows) > LIMIT:
             raise ValueError(f"registry exceeds {LIMIT} approved URLs")
-    return list(dict.fromkeys(rows))
+    seen = set()
+    unique = []
+    for source, target, label in rows:
+        key = (url_key(source), url_key(target))
+        if key in seen:
+            raise ValueError("duplicate normalized placement URL pair")
+        seen.add(key)
+        unique.append((*key, label))
+    return unique
 
 
 def run(rows, check=verify):
