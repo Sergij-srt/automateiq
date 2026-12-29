@@ -1,31 +1,38 @@
-# AutomateIQ: безкоштовний SEO-процес
+# Original technical content backlog (not submitted or published)
 
-Мета: заявки на послуги AutomateIQ, не кількість статей. Не підключаємо Semrush, Pangram, платні AI API, сервіси купівлі посилань або новий сервер. Гілка та приватне прев’ю не подаються на індексацію.
+This file is a planning checklist, not customer proof, published content, approval, or outreach history. No raw client data, private screenshots, credentials, contact details or confidential URLs belong in this public repository.
 
-## 1. Редакція: запит → чернетка → рев’ю → публікація
+## 1. n8n: deduplicating CRM leads after repeated webhook delivery
 
-1. Запиши один конкретний намір клієнта, сторінку для відповіді та джерело доказу. Не створюй другу сторінку під той самий намір.
-2. Чернетка в pull request: що було до, як побудовано, як перевірити. Приклад познач як ілюстрацію; не вигадуй показники, відгуки чи імена клієнтів.
-3. Перед злиттям власник погоджує текст; перевірити заголовок, ціну й обсяг, один H1, унікальні title/description, canonical на чинний URL, щонайменше одне доречне внутрішнє посилання, мобільну версію й кнопку. Не публікуємо секрети, дані клієнтів або скриншоти без дозволу.
-4. Після злиття: перевірити 200, canonical, sitemap і відсутність noindex; подати лише затверджені **опубліковані** URL у відповідний сервіс. Подання не гарантує індексації. Не підміняти Search Console Google Indexing API.
-5. Через 7–14 днів перевірити статус URL і пошукові сигнали. Якщо показів мало, не робити висновків про конверсію. Змінювати одну суттєву річ за тест.
+**Status:** outline only; no tests or publication claimed. **Best audience:** n8n Creator Hub or developer editorial site; choose one unique outlet first and respect exclusivity.
 
-## Черга
+- Reader problem: repeated deliveries create duplicate leads; failed API request may be retried.
+- Explain a stable event ID and destination unique key, an atomic upsert/unique constraint (not a race-prone check-then-create), and retry versus permanent failure.
+- Synthetic fixture: send event ID `evt-demo-001` twice with imaginary company contact `lead@example.com` and same CRM identity. Then replay with changed non-key field. Use a fake endpoint or isolated disposable test database only.
+- Expected outcome to verify before publication: one CRM lead after duplicates, update allowed non-key field, no live customer records, retry can be reproduced, no duplicate after a simultaneous delivery.
+- Provide exact reproduction steps, workflow export stripped of secrets, expected and observed data, setup/cleanup, limitations and source documentation. Never imply a client result from a synthetic test.
 
-| Робота | Намір | Доказ | Стан |
-|---|---|---|---|
-| GoHighLevel Lead Follow-Up Setup | Прив’язати листи до нового ліда й зупиняти після відповіді | Налаштування GHL та ілюстративний тест контакту; пакет $195 | Чернетка послуги |
-| n8n Workflow Diagnosis | З’ясувати, чому один сценарій перестав працювати | API → Google Sheets з алертами в портфоліо; окремий 429-приклад позначений як ілюстрація | Чернетка послуги, від $125 |
-| «n8n → Google Sheets: як не створювати дублікати при повторному запуску» | Інформаційний: повторний імпорт без дублювання рядків | Деідентифікований тест двох однакових вхідних записів; знімок із тестовими даними лише після QA | Наступний матеріал |
+## 2. GoHighLevel: test follow-up that stops on reply
 
-## 2. Відбір майданчиків і 3. перевірка посилань
+**Status:** outline only; no tests or publication claimed. **Best audience:** a CRM/email automation blog.
 
-Стани: **кандидат → перевірений → погоджений контакт → опублікований → перевірений**. Вручну відбирай тематичні сторінки партнерів, ресурси з n8n/GoHighLevel та редакційні згадки. Один базовий домен = один запис на етапі відбору. Потрібні доречність, активний сайт і конкретна сторінка, де посилання корисне читачу. Не користуйся платними беклінками, масовими каталогами або автоматичною розсилкою. Публічний репозиторій: без імен контактів, приватних адрес, листування чи приватних документів. Зовнішні повідомлення тільки після погодження адресата і тексту.
+- Reader problem: a lead replies, yet an already scheduled reminder goes out.
+- Explain one test trigger, approved first email, wait and reply/exit logic. Work only in an isolated test location with controlled recipients.
+- Synthetic scenario A: test lead@example.com replies during the wait; expected first message recorded, pending reminder canceled/skipped, no further send.
+- Synthetic scenario B: a separate test contact does not reply; expected one approved reminder (respect unsubscribe/suppression settings). Include time, expected versus observed outcomes, and screenshot only from test data.
+- Verify product behavior against current official documentation. Do not claim production delivery or conversion outcomes.
 
-У реєстр перевірки потрапляють лише вже публічні посилання: точна URL сторінки-джерела, очікувана canonical URL AutomateIQ, дата перевірки, результат і rel. Непридатне або тимчасово недоступне джерело не означає, що посилання видалили.
+## Editorial pitch outline (draft only)
 
-## Щотижневий зріз
+- One complimentary, tailored opening acknowledging the outlet's actual relevant article or templates.
+- Offer the editor a specific reproducible technical tutorial with a safe template/fixture, useful failure case, and clear limitations. State that it is original or disclose prior publication.
+- Ask whether it fits, their editorial terms and submission procedure, and whether they accept one genuinely relevant reference. Do not demand a followed link, offer reciprocal links for ranking, require a positive review, or represent a paid placement as free.
+- No outreach or application is sent until a human approves specific recipient, contents, channel and any fees (budget $0 by default); never auto-send. Editorial approval is needed before publishing on our own site or another's. Avoid duplicate pitches and follow any AI disclosure rules.
 
-- Технічні перевірки: доступність, canonical, sitemap, нові/втрачені перевірені посилання.
-- Search Console / Bing Webmaster: останні повні 7 днів проти попередніх; покази, кліки, індексація за URL. Якщо доступ не підтверджено, став «немає даних», а не нуль.
-- Заявки: рахувати тільки фактичні релевантні заявки чи замовлення з відомим джерелом. Перехід на Upwork не дорівнює замовленню. Поки джерело не відоме, не зараховувати заявці органічне походження.
+## Release checklist
+
+1. Verify eligibility and terms at official source; ensure cost remains zero.
+2. Draft privately, validate on synthetic data, remove secrets, and include sources, reproducible steps and honest limitations.
+3. Record evidence and obtain owner sign-off before contacting an editor or submitting. Avoid storing emails/approval correspondence in this public repo.
+4. If accepted and publicly visible, add the real external placement URL and intended AutomateIQ canonical target to `backlinks.csv` after checking the actual link. Do not register prospects as placements.
+5. Track actual qualified leads, not just mentions; no hidden AI instructions or link schemes. Respect nofollow/sponsored/ugc; a genuine referral can still help a reader.
