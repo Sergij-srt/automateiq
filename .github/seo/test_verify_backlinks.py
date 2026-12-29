@@ -74,3 +74,11 @@ class Backlinks(unittest.TestCase):
             ("source_url,expected_target_url\n" + f"{self.source},{self.target}\n" * 31).encode())
         with self.assertRaisesRegex(ValueError, "30 approved"):
             load_rows(path)
+
+    def test_duplicate_url_pair_with_different_label_is_rejected(self):
+        path = Mock()
+        path.open.return_value = BytesIO(
+            ("source_url,expected_target_url,label\n" +
+             f"{self.source},{self.target},One\nhttps://EXAMPLE.org/review#intro,{self.target},Two\n").encode())
+        with self.assertRaisesRegex(ValueError, "duplicate normalized"):
+            load_rows(path)
