@@ -1,0 +1,20 @@
+name: SEO metadata validation
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'services/**'
+      - 'sitemap.xml'
+      - 'scripts/seo_metadata_test.py'
+      - '.github/workflows/seo-metadata.yml'
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 scripts/seo_metadata_test.py

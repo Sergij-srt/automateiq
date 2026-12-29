@@ -28,3 +28,11 @@ Run `python -m http.server 8080` in this folder, then open `http://localhost:808
 - **Weekly measurement:** Record impressions and clicks from Google and Bing separately and actual qualified leads from the inquiry inbox or Upwork. Keep dates and branded/non-branded queries separate. A passing QA run or sitemap submission does not demonstrate indexing, traffic or leads.
 - **Optional [IndexNow](https://www.indexnow.org/documentation):** Off by default. To opt in, publish a unique UTF-8 key file at `/automateiq/<key>.txt`, with just the key inside, and set the repository Actions variable `INDEXNOW_KEY` to the same value. The site verifies the file under the project path before posting. Only after a meaningful homepage change is visibly live, use **Run workflow** on `main` with **submit_changed_homepage** enabled. The job accepts only the approved project homepage. HTTP 200 means received, 202 means received with key validation pending, and neither proves indexing. Invalid scope/key or rate-limit responses fail the job without automated retries.
 - **Not configured here:** property ownership, dashboard data collection, link checks, IndexNow key, or submission. The weekly run is read-only and never sends IndexNow notifications.
+
+## AI search readiness
+
+The homepage and two service pages use distinct canonical URLs, readable HTML and linked Organization/Service JSON-LD grounded in visible offers. FAQ structured data matches displayed answers. Run `python3 scripts/seo_metadata_test.py` before release. No guarantee of rich results, citations or indexing.
+
+- [Google Search AI optimization](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): indexing and useful-content fundamentals apply; no special AI file is needed.
+- [Bing Webmaster guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a): clear content, reliable evidence, canonical URLs and crawlable links.
+- [OpenAI crawlers](https://developers.openai.com/api/docs/bots): OAI-SearchBot governs search discovery independently of GPTBot training. This GitHub Pages project is not a host-root site. The host-root robots.txt returned HTTP 404 on 29 Dec 2026, so it had no robots.txt rules blocking crawling. A project-path robots.txt cannot change host-root controls. Future host-root changes must be checked separately.
