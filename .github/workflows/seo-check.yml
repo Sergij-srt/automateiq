@@ -1,6 +1,17 @@
 name: AutomateIQ SEO checks
 
 on:
+  pull_request:
+    paths:
+      - '.github/seo/**'
+      - '.github/workflows/seo-check.yml'
+      - 'scripts/seo_*.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/seo/**'
+      - '.github/workflows/seo-check.yml'
+      - 'scripts/seo_*.py'
   schedule:
     - cron: '23 8 * * 1'
   workflow_dispatch:
@@ -14,6 +25,20 @@ permissions:
   contents: read
 
 jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate curated registry and content metadata offline
+        run: |
+          python3 -m unittest discover -s .github/seo -p 'test_*.py'
+          python3 .github/seo/validate_prospects.py .github/seo/prospects.csv > /dev/null
+          python3 scripts/seo_metadata_test.py
+          python3 scripts/seo_check.py --self-test
+
   seo:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -22,7 +47,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Check sitemap and canonical homepage
+      - name: Check sitemap and canonical pages
         env:
           SUBMIT_CHANGED: ${{ github.event_name == 'workflow_dispatch' && inputs.submit_changed_homepage }}
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
@@ -47,13 +72,38 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Verify approved public backlinks
+      - name: Build read-only opportunity and backlink report
         shell: bash
         run: |
           set -e -o pipefail
-          python3 -m unittest discover -s .github/seo -p test_verify_backlinks.py
-          python3 .github/seo/verify_backlinks.py .github/seo/backlinks.csv > /tmp/automateiq-backlinks.json
-          {
-            printf '## AutomateIQ backlink checks\n\n'
-            python3 -c 'import json; d=json.load(open("/tmp/automateiq-backlinks.json")); from collections import Counter; print("Registry status:", d["status"]); print("Registered entries:", d["count"]); print("Check results:", dict(Counter(x["status"] for x in d["results"])))'
-          } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/automateiq-growth"
+          python3 .github/seo/validate_prospects.py .github/seo/prospects.csv > "$RUNNER_TEMP/automateiq-growth/prospects.json"
+          python3 .github/seo/verify_backlinks.py .github/seo/backlinks.csv > "$RUNNER_TEMP/automateiq-growth/backlinks.json"
+          python3 - "$RUNNER_TEMP/automateiq-growth" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json
+          import sys
+          from collections import Counter
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          p = json.loads((root / "prospects.json").read_text())
+          b = json.loads((root / "backlinks.json").read_text())
+          print("## AutomateIQ growth checks\n")
+          print("Curated opportunities:", p["count"], p["by_status"])
+          print("\nPriority 1 next steps (review first, no contact sent):\n")
+          for row in p["prospects"]:
+              if row["priority"] == "1":
+                  print("- " + row["name"] + " (" + row["status"] + "): " + row["next_step"])
+          print("\nRegistry status:", b["status"])
+          print("Registered placements:", b["count"])
+          print("Check results:", dict(Counter(x["status"] for x in b["results"])))
+          for row in b["results"]:
+              print("- " + row["source_url"] + " -> " + row["expected_target_url"] + ": " + row["status"] + "; rel=" + ",".join(row["rel"]))
+          print("\nA link found is not proof of ranking impact; unavailable is not missing. No outreach, publishing, or prospect crawling was performed.")
+          PY
+      - name: Retain public-safe machine-readable report
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: automateiq-growth-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/automateiq-growth/*.json
+          if-no-files-found: error
+          retention-days: 14
