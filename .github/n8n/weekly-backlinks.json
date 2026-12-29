@@ -1,0 +1,322 @@
+{
+  "name": "AutomateIQ | Weekly backlink report",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "name": "Run manually",
+      "id": "a0000000-0000-4000-8000-000000000001",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "45 12 * * 1"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "name": "Scheduled (Kyiv)",
+      "id": "a0000000-0000-4000-8000-000000000002",
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.github.com/repos/Sergij-srt/automateiq/actions/workflows/seo-check.yml/runs?branch=main&status=completed&per_page=5",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "AutomateIQ-Personal-SEO/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "Latest main SEO runs",
+      "onError": "continueRegularOutput",
+      "id": "a0000000-0000-4000-8000-000000000003",
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = name => $(name).first().json;\nfunction body(r){return typeof r.body===\"string\"?r.body:(typeof r.data===\"string\"?r.data:\"\");}\nfunction status(r){return Number(r.statusCode||0);}\nfunction checkResponse(r){return status(r)===200;}\n\nconst r=result(\"Latest main SEO runs\");if(!checkResponse(r)||!Array.isArray(r.body?.workflow_runs))throw Error(\"GitHub Actions HTTP \"+status(r));\nconst run=r.body.workflow_runs.find(x=>x.head_branch===\"main\"&&x.status===\"completed\"&&[\"push\",\"schedule\",\"workflow_dispatch\"].includes(x.event));\nif(!run||!Number.isSafeInteger(run.id)||run.id<1)throw Error(\"No valid completed main run\");\nreturn [{json:{runId:run.id,runStatus:run.conclusion,createdAt:run.created_at}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Select completed main run",
+      "id": "a0000000-0000-4000-8000-000000000004",
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ 'https://api.github.com/repos/Sergij-srt/automateiq/actions/runs/' + $json.runId + '/jobs?per_page=30' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "AutomateIQ-Personal-SEO/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "Run jobs",
+      "onError": "continueRegularOutput",
+      "id": "a0000000-0000-4000-8000-000000000005",
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ 'https://api.github.com/repos/Sergij-srt/automateiq/actions/runs/' + $('Select completed main run').first().json.runId + '/artifacts?per_page=30' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "AutomateIQ-Personal-SEO/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "Run artifact list",
+      "onError": "continueRegularOutput",
+      "id": "a0000000-0000-4000-8000-000000000006",
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://raw.githubusercontent.com/Sergij-srt/automateiq/main/.github/seo/backlinks.csv",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "AutomateIQ-Personal-SEO/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "*/*"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "Approved placement registry",
+      "onError": "continueRegularOutput",
+      "id": "a0000000-0000-4000-8000-000000000007",
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = name => $(name).first().json;\nfunction body(r){return typeof r.body===\"string\"?r.body:(typeof r.data===\"string\"?r.data:\"\");}\nfunction status(r){return Number(r.statusCode||0);}\nfunction checkResponse(r){return status(r)===200;}\nfunction parseCSV(text){\n if(text.length>131072) throw Error(\"registry too large\");\n const out=[];let row=[],field=\"\",quoted=false;\n for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='\"'){if(text[i+1]==='\"'){field+='\"';i++;}else quoted=false;}else field+=c;}\n else if(c==='\"'&&field===\"\") quoted=true;\n else if(c===\",\"){row.push(field);field=\"\";}\n else if(c===\"\\n\"){row.push(field.replace(/\\r$/,\"\"));out.push(row);row=[];field=\"\";}\n else field+=c;}\n if(quoted)throw Error(\"unclosed quoted field\");if(field||row.length){row.push(field.replace(/\\r$/,\"\"));out.push(row);}\n if(!out.length)throw Error(\"empty CSV\");const header=out.shift();if(out.some(r=>r.length!==header.length))throw Error(\"invalid CSV rows\");return {header,rows:out.map(r=>Object.fromEntries(header.map((key,i)=>[key,r[i]])))};\n}\n\nconst selected=result(\"Select completed main run\"),j=result(\"Run jobs\"),a=result(\"Run artifact list\"),r=result(\"Approved placement registry\");\nif(!checkResponse(j)||!checkResponse(a)||!checkResponse(r))throw Error(\"GitHub report read failed; jobs=\"+status(j)+\", artifacts=\"+status(a)+\", registry=\"+status(r));\nconst p=parseCSV(body(r));if(p.header.join(\",\")!==\"source_url,expected_target_url,label\"||p.rows.length>30)throw Error(\"Unexpected approved placement registry\");\nconst jobs=(j.body?.jobs||[]).map(x=>({name:x.name,status:x.conclusion}));const placement=jobs.find(x=>x.name===\"backlinks\");\nconst arts=(a.body?.artifacts||[]).filter(x=>typeof x.name===\"string\"&&x.name.startsWith(\"automateiq-growth-\"+selected.runId+\"-\")).map(x=>({id:x.id,name:x.name,expired:x.expired,expiresAt:x.expires_at}));\nconst ageHours=(Date.now()-Date.parse(selected.createdAt))/3600000;const stale=!Number.isFinite(ageHours)||ageHours>8*24;\nreturn [{json:{check:\"weekly_backlinks\",checkedAt:new Date().toISOString(),status:!stale&&selected.runStatus===\"success\"&&placement?.status===\"success\"&&arts.some(x=>!x.expired)?\"report_available\":\"review_required\",latestCompletedRun:\"https://github.com/Sergij-srt/automateiq/actions/runs/\"+selected.runId,stale,registeredPlacements:p.rows.length,jobs,artifacts:arts,note:\"The weekly GitHub job performs bounded checks of approved public links. Download its artifact for individual link_found/link_missing/unavailable results. This n8n workflow does not re-fetch external placement domains, does not claim found links and does not download authenticated artifacts.\"}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Backlink report",
+      "id": "a0000000-0000-4000-8000-000000000008",
+      "position": [
+        1440,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Latest main SEO runs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled (Kyiv)": {
+      "main": [
+        [
+          {
+            "node": "Latest main SEO runs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Latest main SEO runs": {
+      "main": [
+        [
+          {
+            "node": "Select completed main run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select completed main run": {
+      "main": [
+        [
+          {
+            "node": "Run jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run jobs": {
+      "main": [
+        [
+          {
+            "node": "Run artifact list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run artifact list": {
+      "main": [
+        [
+          {
+            "node": "Approved placement registry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved placement registry": {
+      "main": [
+        [
+          {
+            "node": "Backlink report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Kyiv",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "executionTimeout": 120
+  },
+  "pinData": {}
+}
