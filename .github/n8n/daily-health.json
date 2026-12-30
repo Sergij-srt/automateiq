@@ -163,6 +163,49 @@
     },
     {
       "parameters": {
+        "url": "https://sergij-srt.github.io/automateiq/services/beds24-whatsapp-ai-agent/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "AutomateIQ-Personal-SEO/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "*/*"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "Beds24 service",
+      "onError": "continueRegularOutput",
+      "id": "beds24-service",
+      "position": [
+        720,
+        192
+      ]
+    },
+    {
+      "parameters": {
         "url": "https://sergij-srt.github.io/automateiq/sitemap.xml",
         "sendHeaders": true,
         "headerParameters": {
@@ -206,7 +249,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const result = name => $(name).first().json;\nfunction body(r){return typeof r.body===\"string\"?r.body:(typeof r.data===\"string\"?r.data:\"\");}\nfunction status(r){return Number(r.statusCode||0);}\nfunction checkResponse(r){return status(r)===200;}\n\nconst targets=[\"https://sergij-srt.github.io/automateiq/\",\"https://sergij-srt.github.io/automateiq/services/gohighlevel-lead-follow-up/\",\"https://sergij-srt.github.io/automateiq/services/n8n-workflow-diagnosis/\"];\nconst names=[\"Home\",\"GHL service\",\"n8n service\"];\nfunction attrs(tag){const a={};for(const m of tag.matchAll(/([\\w:-]+)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))/g))a[m[1].toLowerCase()]=m[2]??m[3]??m[4];return a;}\nfunction checkPage(r,url){\n const html=body(r);const head=html.match(/<head\\b[^>]*>([\\s\\S]*?)<\\/head>/i)?.[1]||\"\";\n const canon=[...head.matchAll(/<link\\b[^>]*>/ig)].map(x=>attrs(x[0])).filter(a=>(a.rel||\"\").toLowerCase().split(/\\s+/).includes(\"canonical\")).map(a=>a.href);\n const directives=[...head.matchAll(/<meta\\b[^>]*>/ig)].map(x=>attrs(x[0])).filter(a=>[\"robots\",\"googlebot\",\"bingbot\",\"oai-searchbot\"].includes((a.name||\"\").toLowerCase())).map(a=>a.content||\"\");\n for(const [k,v] of Object.entries(r.headers||{}))if(k.toLowerCase()===\"x-robots-tag\")directives.push(String(v));\n const issues=[];if(!checkResponse(r))issues.push(\"HTTP \"+status(r));if(!html||html.length>1048576)issues.push(\"empty/oversized HTML\");\n if(canon.length!==1||canon[0]!==url)issues.push(\"self canonical missing or wrong\");\n if(directives.some(d=>/(?:^|[\\s,:])(?:noindex|none)(?:$|[\\s,;])/i.test(d)))issues.push(\"index block\");\n if(!/<h1\\b[^>]*>/i.test(html))issues.push(\"H1 missing\");\n return {url,status:status(r),issues};\n}\nconst pages=names.map((n,i)=>checkPage(result(n),targets[i]));\nconst sr=result(\"Sitemap\"),xml=body(sr);const locs=[...xml.matchAll(/<loc\\s*>([^<]+)<\\/loc>/g)].map(m=>m[1].trim());\nconst sitemapOK=checkResponse(sr)&&/<urlset\\b/.test(xml)&&locs.length===targets.length&&Array.from(new Set(locs)).sort().join(\"|\")===targets.slice().sort().join(\"|\");\nconst ok=pages.every(p=>!p.issues.length)&&sitemapOK;\nreturn [{json:{check:\"daily_seo\",checkedAt:new Date().toISOString(),status:ok?\"healthy\":\"review_required\",pages,sitemap:{status:status(sr),urls:locs,expected:targets,ok:sitemapOK},note:\"Technical availability only; does not prove indexation or rank.\"}}];"
+        "jsCode": "const result = name => $(name).first().json;\nfunction body(r){return typeof r.body===\"string\"?r.body:(typeof r.data===\"string\"?r.data:\"\");}\nfunction status(r){return Number(r.statusCode||0);}\nfunction checkResponse(r){return status(r)===200;}\n\nconst targets=[\"https://sergij-srt.github.io/automateiq/\",\"https://sergij-srt.github.io/automateiq/services/gohighlevel-lead-follow-up/\",\"https://sergij-srt.github.io/automateiq/services/n8n-workflow-diagnosis/\",\"https://sergij-srt.github.io/automateiq/services/beds24-whatsapp-ai-agent/\"];\nconst names=[\"Home\",\"GHL service\",\"n8n service\",\"Beds24 service\"];\nfunction attrs(tag){const a={};for(const m of tag.matchAll(/([\\w:-]+)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))/g))a[m[1].toLowerCase()]=m[2]??m[3]??m[4];return a;}\nfunction checkPage(r,url){\n const html=body(r);const head=html.match(/<head\\b[^>]*>([\\s\\S]*?)<\\/head>/i)?.[1]||\"\";\n const canon=[...head.matchAll(/<link\\b[^>]*>/ig)].map(x=>attrs(x[0])).filter(a=>(a.rel||\"\").toLowerCase().split(/\\s+/).includes(\"canonical\")).map(a=>a.href);\n const directives=[...head.matchAll(/<meta\\b[^>]*>/ig)].map(x=>attrs(x[0])).filter(a=>[\"robots\",\"googlebot\",\"bingbot\",\"oai-searchbot\"].includes((a.name||\"\").toLowerCase())).map(a=>a.content||\"\");\n for(const [k,v] of Object.entries(r.headers||{}))if(k.toLowerCase()===\"x-robots-tag\")directives.push(String(v));\n const issues=[];if(!checkResponse(r))issues.push(\"HTTP \"+status(r));if(!html||html.length>1048576)issues.push(\"empty/oversized HTML\");\n if(canon.length!==1||canon[0]!==url)issues.push(\"self canonical missing or wrong\");\n if(directives.some(d=>/(?:^|[\\s,:])(?:noindex|none)(?:$|[\\s,;])/i.test(d)))issues.push(\"index block\");\n if(!/<h1\\b[^>]*>/i.test(html))issues.push(\"H1 missing\");\n return {url,status:status(r),issues};\n}\nconst pages=names.map((n,i)=>checkPage(result(n),targets[i]));\nconst sr=result(\"Sitemap\"),xml=body(sr);const locs=[...xml.matchAll(/<loc\\s*>([^<]+)<\\/loc>/g)].map(m=>m[1].trim());\nconst sitemapOK=checkResponse(sr)&&/<urlset\\b/.test(xml)&&locs.length===targets.length&&Array.from(new Set(locs)).sort().join(\"|\")===targets.slice().sort().join(\"|\");\nconst ok=pages.every(p=>!p.issues.length)&&sitemapOK;\nreturn [{json:{check:\"daily_seo\",checkedAt:new Date().toISOString(),status:ok?\"healthy\":\"review_required\",pages,sitemap:{status:status(sr),urls:locs,expected:targets,ok:sitemapOK},note:\"Technical availability only; does not prove indexation or rank.\"}}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -267,7 +310,7 @@
       "main": [
         [
           {
-            "node": "Sitemap",
+            "node": "Beds24 service",
             "type": "main",
             "index": 0
           }
@@ -279,6 +322,17 @@
         [
           {
             "node": "SEO health report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Beds24 service": {
+      "main": [
+        [
+          {
+            "node": "Sitemap",
             "type": "main",
             "index": 0
           }
