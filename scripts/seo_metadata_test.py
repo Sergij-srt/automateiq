@@ -7,7 +7,8 @@ import re
 import xml.etree.ElementTree as ET
 
 BASE = "https://sergij-srt.github.io/automateiq/"
-PAGES = ("", "services/gohighlevel-lead-follow-up/", "services/n8n-workflow-diagnosis/")
+PAGES = ("", "services/gohighlevel-lead-follow-up/", "services/n8n-workflow-diagnosis/",
+         "services/beds24-whatsapp-ai-agent/")
 ORG = BASE + "#organization"
 
 class Metadata(HTMLParser):

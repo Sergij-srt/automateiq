@@ -14,6 +14,7 @@ EXPECTED = (
     BASE,
     BASE + "services/gohighlevel-lead-follow-up/",
     BASE + "services/n8n-workflow-diagnosis/",
+    BASE + "services/beds24-whatsapp-ai-agent/",
 )
 SITEMAP = BASE + "sitemap.xml"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
