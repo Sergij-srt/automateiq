@@ -1,10 +1,10 @@
 # AutomateIQ — n8n, AI agents, and business automation
 
-AutomateIQ builds workflow automations and integrations around existing business processes. The site presents three areas of work:
+AutomateIQ builds workflow automations and integrations around existing business processes. The site shows:
 
-- n8n and Make workflows, webhooks, and Python services
-- AI agents for focused tasks, with validation and human review where needed
-- CRM, ERP, booking, and database integrations
+- AI agents: a WhatsApp agent for Beds24 and a voice agent for Housecall Pro with a live demo
+- Fixed packages: n8n workflow diagnosis, GoHighLevel follow-up, REST API to Google Sheets, a booking prototype, a support chatbot
+- Real projects, how a project goes, and who does the work
 
 ## Serhii on Upwork
 
@@ -20,9 +20,20 @@ Hosted with GitHub Pages: [sergij-srt.github.io/automateiq](https://sergij-srt.g
 
 Run `python -m http.server 8080` in this folder, then open `http://localhost:8080`.
 
+## How the site is built
+
+Five static pages without a framework. The sources are in `_src/`, which GitHub Pages does not publish.
+
+- **Text, prices and links:** edit `_src/build.py`, then run `python -X utf8 _src/build.py`. It writes `index.html` and the four pages in `services/`. Do not edit those files by hand, the next build overwrites them.
+- **How the text is written:** say what happens and use the real projects. No slogans, no lists of three, no numbers that can't be shown. One sheet of text per section, without cards inside cards.
+- **Look:** `_src/site.css` (the build puts it inside every page). **Behaviour:** `assets/site.js`.
+- **Background films:** one machine modelled in code (`_src/machine/`): a message enters the board, the AI agent chip handles it, the piston and the gears move, the drum shows the result. Every section looks at another part of it. Scrolling drives the film. When a visitor stops to read, it slows down, comes to rest and fades back a little, so nothing moves next to the text. To render the films again, run `python -X utf8 _src/machine/films.py OUT_DIR`, then `python -X utf8 _src/machine/encode_all.py OUT_DIR`, `python -X utf8 _src/media.py OUT_DIR`, `python -X utf8 _src/share.py` (the pictures shown when a link is shared) and the build. This needs Windows, Chrome and a few hours.
+- **Speed:** a page first shows its text and one still picture (under 60 KB). The film loads only after the page is ready. With data saver, a slow connection or reduced motion, the still pictures stay.
+- **Before release:** `python -X utf8 scripts/seo_metadata_test.py`, `python scripts/seo_check.py --self-test`, `node .github/n8n/test-workflows.cjs`.
+
 ## Technical SEO (free)
 
-- **Weekly checks:** GitHub Actions → AutomateIQ SEO checks. The workflow runs on `main` on Mondays and on manual dispatch. It uses a standard GitHub-hosted runner on this public repo, uses bounded jobs with four-minute SEO and nine-minute backlink limits, and needs no credentials or third-party Python packages. The run summary shows HTTP status, the three service/homepage canonical/index directives, and whether the published sitemap contains exactly the expected URLs. This is technical QA, not a measurement of crawling or ranking.
+- **Weekly checks:** GitHub Actions → AutomateIQ SEO checks. The workflow runs on `main` on Mondays and on manual dispatch. It uses a standard GitHub-hosted runner on this public repo, uses bounded jobs with four-minute SEO and nine-minute backlink limits, and needs no credentials or third-party Python packages. The run summary shows HTTP status, the canonical/index directives of the homepage and all service pages, and whether the published sitemap contains exactly the expected URLs. This is technical QA, not a measurement of crawling or ranking.
 - **Manual QA after deploying:** run `python3 scripts/seo_check.py` or use **Run workflow** with submission turned off. Run `python3 scripts/seo_check.py --self-test` for offline fixtures. After approving and deploying a new canonical page, update both the sitemap and the approved set (`EXPECTED`). Drafts must not appear in the sitemap.
 - **Search dashboards:** Verify the URL-prefix property `https://sergij-srt.github.io/automateiq/` in [Google Search Console](https://search.google.com/search-console/) and the corresponding site in [Bing Webmaster Tools](https://www.bing.com/webmasters/). Use the property-provided ownership method; do not assume the whole `github.io` host is yours. Submit `https://sergij-srt.github.io/automateiq/sitemap.xml` in each verified property, then inspect the homepage. This is a project site: `/automateiq/robots.txt` would not be the host's `/robots.txt`; do not use it to advertise the sitemap or infer crawl permission.
 - **Weekly measurement:** Record impressions and clicks from Google and Bing separately and actual qualified leads from the inquiry inbox or Upwork. Keep dates and branded/non-branded queries separate. A passing QA run or sitemap submission does not demonstrate indexing, traffic or leads.
@@ -31,7 +42,7 @@ Run `python -m http.server 8080` in this folder, then open `http://localhost:808
 
 ## AI search readiness
 
-The homepage and two service pages use distinct canonical URLs, readable HTML and linked Organization/Service JSON-LD grounded in visible offers. FAQ structured data matches displayed answers. Run `python3 scripts/seo_metadata_test.py` before release. No guarantee of rich results, citations or indexing.
+The homepage and four service pages use distinct canonical URLs, readable HTML and linked Organization/Service JSON-LD grounded in visible offers. FAQ structured data matches displayed answers. Run `python3 scripts/seo_metadata_test.py` before release. No guarantee of rich results, citations or indexing.
 
 - [Google Search AI optimization](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): indexing and useful-content fundamentals apply; no special AI file is needed.
 - [Bing Webmaster guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a): clear content, reliable evidence, canonical URLs and crawlable links.

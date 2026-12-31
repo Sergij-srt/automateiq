@@ -1,13 +1,13 @@
 # AutomateIQ — personal n8n setup
 
-Import only into Serhii's verified personal n8n instance. Never import/execute on Prime Appliance, Zaur's infrastructure or any other service. The exports are inactive, have no credentials, no webhooks, no AI/paid APIs, no external messages, and no publication. They use normal HTTP Request, Code, Schedule Trigger and Manual Trigger nodes. Compatible in design with n8n 2.x; actual import/execution has to be checked on the intended instance.
+Import only into Serhii's verified personal n8n instance. Never import/execute on a client's infrastructure or any other service. The exports are inactive, have no credentials, no webhooks, no AI/paid APIs, no external messages, and no publication. They use normal HTTP Request, Code, Schedule Trigger and Manual Trigger nodes. Compatible in design with n8n 2.x; actual import/execution has to be checked on the intended instance.
 
 ## Install and smoke test
 
 1. Confirm the instance owner/URL before opening its workflow editor. Download the three JSON files via GitHub Raw; use **Import from File** for each. All start inactive.
 2. Make sure the editor displays the Europe/Kyiv workflow timezone and the schedules below; review every request URL. Do not just assume import succeeded.
 3. Execute **Run manually** separately, before activating each:
-   - daily health: all four requests (three HTML pages, sitemap) and final status healthy; an HTTP failure, altered canonical/sitemap or robots block requires review. Open final node output.
+   - daily health: all six requests (five HTML pages, sitemap) and final status healthy; an HTTP failure, altered canonical/sitemap or robots block requires review. Open final node output.
    - weekly opportunities: public CSV yields a reviewed queue (current 11 rows: 3 prospects / 4 blocked / 4 research). No editor or directory was contacted. Confirm cost and eligibility individually and approve the exact draft before outreach or application.
    - weekly backlink report: latest completed main GitHub Actions SEO run, jobs and artifact list, and approved placement count. Check latest completed run not older than 8 days. Click run link in the final output and inspect actual artifact for exact link status. Current registered placements expected 0. Missing/expired report or failed job requires review. No crawling of prospective domains; the GitHub-hosted verifier defines the scope.
 4. If any import/manual run fails, leave that workflow inactive, inspect output and correct only the scoped personal setup. If all pass and owner authorizes scheduling, activate each. These workflows produce execution output in n8n, not email, Slack or external notifications. For alerts, separately configure an approved private destination and avoid exposing user/client data.
