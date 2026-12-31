@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Check</title><pre id="log"></pre>
+<script type="module">
+// ?check=a.mp4,b.mp4&t=0,1 plays each file and saves the frames it shows
+const q = Object.fromEntries(new URLSearchParams(location.search)), post = (p, b) => fetch(p, { method: 'POST', body: b }), log = m => post('/log', m);
+for (const f of q.check.split(',')) {
+  const v = document.createElement('video'); v.muted = true; v.src = URL.createObjectURL(await (await fetch('/out/' + f)).blob());
+  const ok = await new Promise(r => { v.onloadeddata = () => r(true); v.onerror = () => r(false); }); if (!ok) { await log(f + ': ERROR ' + v.error?.message); continue; }
+  await log(`${f}: ${v.videoWidth}x${v.videoHeight}, ${v.duration} s`);
+  for (const t of (q.t || '0').split(',')) { v.currentTime = +t; await new Promise(r => v.onseeked = r); const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); await post('/save?name=' + f.replace('.mp4', '') + '-at' + t + '.png', await new Promise(r => c.toBlob(r))); }
+  v.loop = true; v.currentTime = Math.max(0, v.duration - .3); await v.play(); await new Promise(r => setTimeout(r, 900)); await log(`${f}: loops ${v.currentTime < 1 || v.currentTime < v.duration - .3}, dropped ${v.getVideoPlaybackQuality().droppedVideoFrames}`); v.pause();
+}
+post('/done', '');
+</script>

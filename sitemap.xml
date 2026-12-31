@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sergij-srt.github.io/automateiq/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://sergij-srt.github.io/automateiq/services/gohighlevel-lead-follow-up/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://sergij-srt.github.io/automateiq/services/n8n-workflow-diagnosis/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sergij-srt.github.io/automateiq/services/gohighlevel-lead-follow-up/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://sergij-srt.github.io/automateiq/services/n8n-workflow-diagnosis/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://sergij-srt.github.io/automateiq/services/beds24-whatsapp-ai-agent/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://sergij-srt.github.io/automateiq/services/housecall-pro-ai-voice-agent/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

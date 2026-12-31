@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 
 BASE = "https://sergij-srt.github.io/automateiq/"
 PAGES = ("", "services/gohighlevel-lead-follow-up/", "services/n8n-workflow-diagnosis/",
-         "services/beds24-whatsapp-ai-agent/")
+         "services/beds24-whatsapp-ai-agent/", "services/housecall-pro-ai-voice-agent/")
 ORG = BASE + "#organization"
 
 class Metadata(HTMLParser):
@@ -72,11 +72,12 @@ def validate(pages, sitemap):
         else:
             service = nodes[url+"#service"]
             assert service["provider"]["@id"] == ORG
-            assert service["offers"]["url"] in urls_on_page
-            assert "$" + service["offers"]["price"] in text
+            if "offers" in service:  # a page without a fixed price has no offer
+                assert service["offers"]["url"] in urls_on_page
+                assert "$" + service["offers"]["price"] in text
             assert BASE in urls_on_page, "service page needs a homepage link"
         print("PASS", url, "canonical, metadata, JSON-LD and key links")
 
 if __name__ == "__main__":
-    validate([Path(path+"index.html").read_text() for path in PAGES],
-             Path("sitemap.xml").read_text())
+    validate([Path(path+"index.html").read_text(encoding="utf-8") for path in PAGES],
+             Path("sitemap.xml").read_text(encoding="utf-8"))

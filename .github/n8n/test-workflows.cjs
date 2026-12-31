@@ -23,7 +23,7 @@ for(const w of [h,o,b]){
   for(const group of c.main) for(const edge of group) assert.ok(w.nodes.some(n=>n.name===edge.node));
  }
 }
-const names={'Home':'index.html','GHL service':'services/gohighlevel-lead-follow-up/index.html','n8n service':'services/n8n-workflow-diagnosis/index.html','Beds24 service':'services/beds24-whatsapp-ai-agent/index.html','Sitemap':'sitemap.xml'};
+const names={'Home':'index.html','GHL service':'services/gohighlevel-lead-follow-up/index.html','n8n service':'services/n8n-workflow-diagnosis/index.html','Beds24 service':'services/beds24-whatsapp-ai-agent/index.html','Housecall service':'services/housecall-pro-ai-voice-agent/index.html','Sitemap':'sitemap.xml'};
 const pages=Object.fromEntries(Object.entries(names).map(([k,p])=>[k,fixture(read(p))]));
 assert.equal(run(h,'SEO health report',pages).status,'healthy');
 assert.equal(run(h,'SEO health report',{...pages,Home:fixture('',403)}).status,'review_required');
@@ -40,7 +40,7 @@ assert.equal(run(b,'Backlink report',{...reportData,'Run artifact list':fixture(
  const live={};
  for(const n of h.nodes.filter(n=>n.type.endsWith('httpRequest'))){const r=await fetch(n.parameters.url,{redirect:'manual',signal:AbortSignal.timeout(12000)});live[n.name]={statusCode:r.status,body:await r.text(),headers:Object.fromEntries(r.headers)};}
  assert.equal(run(h,'SEO health report',live).status,'healthy');
- console.log('PASS live public entry points (5 GET requests)');
+ console.log('PASS live public entry points (6 GET requests)');
  }
  console.log('PASS 3 inactive workflows, safe request constraints, current repo fixtures and rejection cases');
 })().catch(e=>{console.error(e);process.exitCode=1;});
