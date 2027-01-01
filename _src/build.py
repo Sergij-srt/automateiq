@@ -191,7 +191,11 @@ def styles(scene):
             + f'@media (max-aspect-ratio:4/5){{.stage{{background-image:url({tall})}}}}')
 
 
-def head(title, desc, url, root, og, graph, scene):
+def head(title, desc, url, root, og, graph, scene, script='site.js', robots='index, follow, max-image-preview:large, max-snippet:-1'):
+    data = f'''<script type="application/ld+json">
+{json.dumps({'@context': 'https://schema.org', '@graph': graph}, indent=1, ensure_ascii=False)}
+</script>
+''' if graph else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -200,7 +204,7 @@ def head(title, desc, url, root, og, graph, scene):
 <title>{e(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#cddfea">
 <style>{styles(scene)}</style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -220,11 +224,8 @@ def head(title, desc, url, root, og, graph, scene):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className='js'</script>
-<script src="{root}assets/site.js?v={version('site.js')}" defer></script>
-<script type="application/ld+json">
-{json.dumps({'@context': 'https://schema.org', '@graph': graph}, indent=1, ensure_ascii=False)}
-</script>
-</head>
+<script src="{root}assets/{script}?v={version(script)}" defer></script>
+{data}</head>
 '''
 
 
@@ -484,6 +485,56 @@ def service(s):
     return head(title, s['desc'], url, root, f'og-{s["slug"]}.jpg', graph, scene) + body + closing(root, s['short'])
 
 
+DEMO_TEXT = [
+    ('What happens during the call', [
+        'When you say what’s broken, Emma asks n8n for free times and offers them to you. Before booking, Emma reads the details back and checks that the time is still free.',
+        'At the end you get a reference number. With it you can call again and move or cancel the visit.']),
+    ('What would change for your company', [
+        'The agent would work with your calendar or CRM. For a repair company in the US I connected one to Housecall Pro. If you use something else, I’d test that connection first.',
+        'It only says what you’ve approved, and emergencies go to a person. We’d make test calls together before it answers real customers.',
+        f'If you found this page on Upwork, please <a href="{SERHII}">reply to me there</a>. Serhii'])]
+
+
+def demo():
+    """The voice demo without any contact details. Upwork does not allow links to sites that show contacts,
+    so this is the only page of the site that may be linked in proposals and in the portfolio there."""
+    text = (ROOT / 'assets' / 'site.js').read_text(encoding='utf-8')
+    for name in ('Menu', 'Contact form'):
+        text = re.sub(r'\n  // -+ ' + name + r' -+\n.*?(?=\n  // -{6,} )', '', text, flags=re.S)
+    text = text.replace('// The film in the background, the menu, the contact form and the voice demo.', '// The film in the background and the voice demo. Made from site.js by _src/build.py.')
+    assert '@' not in text and 'formsubmit' not in text, 'the demo script must not hold contact details'
+    (ROOT / 'assets' / 'demo.js').write_text(text, encoding='utf-8', newline='\n')
+    root, scene = '../../', 'result'
+    sheet = ''.join(f'<section><h2>{e(name)}</h2>\n{paragraphs(items)}</section>\n' for name, items in DEMO_TEXT)
+    body = f'''<body class="solo">
+<a class="skip" href="#main">Skip to content</a>
+{film(root, scene)}<header class="top"><div class="wrap"><div class="bar"><span class="brand">{MARK}{BRAND}</span></div></div></header>
+<main id="main">
+<section class="hero slim right" data-scene="{scene}">
+<div class="wrap">
+<div class="hero-copy panel demo">
+<h1>Talk to Emma, a demo voice agent</h1>
+<p class="lead">Emma answers the phone for a repair company that doesn’t exist. Say “My fridge is warm” and book a visit, then ask to move it to another day.</p>
+<p><button class="btn" type="button" id="talk">Call Emma from your browser</button></p>
+<p class="talk-status" id="talk-status" role="status"></p>
+<div id="emma" hidden data-key="{DEMO['key']}" data-agent="{DEMO['agent']}" data-version="{DEMO['version']}"></div>
+<p class="fine">Emma is an AI. The booking goes into a test calendar, so please use a made-up name and address. Your browser will ask to use your microphone. The call goes through Retell, which keeps the recording and transcript for up to 30 days. One call can last up to 5 minutes.</p>
+<noscript><p class="fine">The demo needs JavaScript.</p></noscript>
+</div>
+</div>
+</section>
+<div class="band next right"><div class="wrap"><div class="stack">
+<div class="panel sheet">
+{sheet}</div>
+</div></div></div>
+</main>
+</body>
+</html>
+'''
+    return head('Talk to Emma, a demo voice agent', 'Emma is a demo phone assistant for a made-up repair company. Call Emma from your browser and book a visit.',
+                BASE + 'demo/voice-agent/', root, 'og-voice-agent-demo.jpg', None, scene, 'demo.js', 'noindex') + body
+
+
 def keep_whole(page):
     """The word follow-up never breaks at its hyphen."""
     out, code = [], False
@@ -497,7 +548,7 @@ def keep_whole(page):
 
 
 def main():
-    out = {'index.html': home(), **{f'services/{s["slug"]}/index.html': service(s) for s in SERVICES}}
+    out = {'index.html': home(), **{f'services/{s["slug"]}/index.html': service(s) for s in SERVICES}, 'demo/voice-agent/index.html': demo()}
     for name, text in out.items():
         text = keep_whole(text)
         path = ROOT / name

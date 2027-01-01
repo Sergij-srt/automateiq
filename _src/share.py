@@ -14,6 +14,7 @@ PAGES = {
     'home': ('system', ('We automate the work', 'your team still does', 'by hand'), 'left:56px;top:46px', '16% 10%'),
     'beds24-whatsapp-ai-agent': ('agent', ('A WhatsApp AI agent that checks', 'Beds24 before it answers'), 'font-size:44px;left:56px;top:40px', '24% 6%'),
     'housecall-pro-ai-voice-agent': ('result', ('An AI voice agent', 'that books jobs in', 'Housecall Pro'), 'left:742px;top:52px', '84% 16%'),
+    'voice-agent-demo': ('result', ('Talk to Emma,', 'a demo voice agent'), 'left:742px;top:52px', '84% 16%'),
     'gohighlevel-lead-follow-up': ('force', ('GoHighLevel follow-up', 'that stops when', 'the lead replies'), 'left:56px;bottom:52px', '16% 88%'),
     'n8n-workflow-diagnosis': ('gauge', ('Find out why your', 'n8n workflow is failing'), 'left:556px;top:52px', '70% 12%'),
 }
