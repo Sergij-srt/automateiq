@@ -249,6 +249,7 @@ a:hover { text-decoration-color: currentColor; }
   .bar .btn { display: none; }
   .nav.open ~ .btn { display: inline-flex; order: 6; margin: 0 0 6px; }
   .still { top: 17px; right: calc(clamp(16px, 4vw, 44px) + 86px); bottom: auto; z-index: 21; width: 44px; height: 44px; border: 0; background: none; box-shadow: none; }
+  .solo .still { right: calc(clamp(16px, 4vw, 44px) + 8px); }
   .hero::before { inset: 0 0 auto; height: calc(var(--copy, 520px) + 40px); background: linear-gradient(rgba(226, 233, 239, .9) 62%, rgba(226, 233, 239, .62) 84%, rgba(226, 233, 239, 0)); }
   .hero .wrap { padding-top: 96px; }
   .offers li { column-gap: 16px; }
